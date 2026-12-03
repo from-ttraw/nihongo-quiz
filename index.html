@@ -284,7 +284,7 @@ function end(){
  app.innerHTML='<section class="card"><div class="big"><p class="lbl">'+(round===1?'1회차 결과':round+'회차 결과')+'</p><p class="s">'+got+' <span>/ '+total+'</span></p></div>'
  +(wrong.length?'<p class="empty" style="text-align:center;margin:0 0 14px">틀린 '+wrong.length+'문제를 바로 다시 풀어요.</p><button class="go" id="rb">틀린 문제 다시 풀기</button>'
  :'<p style="text-align:center;margin:0 0 14px">'+(round===1?'전부 맞혔어요':'틀렸던 문제까지 모두 맞혔어요 · 1회차 '+first+' / '+Q.length)+'</p><button class="go" id="nw">새 문제 풀기</button>')
- <div style="height:10px"></div><button class="ghost" id="hm">처음 화면으로</button></section>';
+ +'<div style="height:10px"></div><button class="ghost" id="hm">처음 화면으로</button></section>';
  const rb=document.getElementById('rb');if(rb)rb.onclick=()=>{order=shuffle(wrong.slice());wrong=[];pos=0;round++;show()};
  const nw=document.getElementById('nw');if(nw){if(mode==='note'){nw.textContent='오답 노트 보기';nw.onclick=()=>notebook()}else nw.onclick=()=>start('new')}
  document.getElementById('hm').onclick=home;
