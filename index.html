@@ -80,7 +80,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 .ans{display:flex;gap:8px;margin:0 0 6px}.ans input{flex:1;min-height:52px;font:18px "Zen Kaku Gothic New","Noto Sans KR",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:14px;padding:0 14px}.ans input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}.ans input.ok{border-color:var(--okln);background:var(--okbg);color:var(--ok)}.ans input.ng{border-color:var(--red);background:var(--redbg);color:var(--redink)}.ans button{flex:none;min-height:52px;padding:0 18px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700}
 .mine{font-size:14px;color:var(--soft);margin:0 0 8px}.ovr{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:transparent;font-size:13px;margin:0 0 12px}
 .nb h2{font-size:16px;margin:22px 0 10px}.nb h2:first-child{margin-top:0}
-.rate{display:grid;grid-template-columns:64px minmax(0,1fr) 92px;align-items:center;gap:10px;font-size:14px;padding:5px 0}.rate .t{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.rate .t i{display:block;height:100%;background:var(--red)}.rate span:last-child{text-align:right;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rate{display:grid;grid-template-columns:72px minmax(0,1fr) 92px;align-items:center;gap:10px;font-size:14px;padding:5px 0}.rate .t{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.rate .t i{display:block;height:100%;background:var(--red)}.rate span:last-child{text-align:right;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.kc{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.kc b{font:500 22px "Zen Kaku Gothic New",sans-serif}.kc span{font-size:12px;color:var(--redink)}
 .gc{padding:6px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;background:var(--paper)}.gc span{color:var(--redink);font-size:12px;margin-left:6px}
 .mi{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}.mi summary{list-style:none;cursor:pointer;padding:12px 14px}.mi summary::-webkit-details-marker{display:none}
@@ -103,15 +103,13 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['히라가나','가타카나','한자'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.05d';
+const KN=['히라가나','가타카나','한자'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.05e';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
 const WORDS={h:'ねこ 네코 neko 고양이|いぬ 이누 inu 개|さかな 사카나 sakana 생선|やま 야마 yama 산|かわ 카와 kawa 강|そら 소라 sora 하늘|はな 하나 hana 꽃|あめ 아메 ame 비|くるま 쿠루마 kuruma 자동차|でんしゃ 덴샤 densha 전철|がっこう 각코- gakkou 학교|せんせい 센세- sensei 선생님|ともだち 토모다치 tomodachi 친구|みず 미즈 mizu 물|ごはん 고항 gohan 밥|りんご 링고 ringo 사과|たまご 타마고 tamago 달걀|きっぷ 킵푸 kippu 표|しゃしん 샤신 shashin 사진|おちゃ 오차 ocha 차(마시는 차)|ひこうき 히코-키 hikouki 비행기|えき 에키 eki 역|みせ 미세 mise 가게|ほん 홍 hon 책|つくえ 츠쿠에 tsukue 책상|いす 이스 isu 의자|かさ 카사 kasa 우산|くつ 쿠츠 kutsu 신발|ぎゅうにゅう 규-뉴- gyuunyuu 우유|びょういん 뵤-잉 byouin 병원|おかね 오카네 okane 돈|てがみ 테가미 tegami 편지',
 k:'コーヒー 코-히- koohii 커피|テレビ 테레비 terebi 텔레비전|パン 팡 pan 빵|カメラ 카메라 kamera 카메라|タクシー 타쿠시- takushii 택시|ホテル 호테루 hoteru 호텔|ケーキ 케-키 keeki 케이크|ジュース 쥬-스 juusu 주스|バス 바스 basu 버스|トイレ 토이레 toire 화장실|レストラン 레스토랑 resutoran 레스토랑|スマホ 스마호 sumaho 스마트폰|ゲーム 게-무 geemu 게임|ギター 기타- gitaa 기타|ドラム 도라무 doramu 드럼|ピアノ 피아노 piano 피아노|メニュー 메뉴- menyuu 메뉴|コンビニ 콤비니 konbini 편의점|ラーメン 라-멘 raamen 라멘|ビール 비-루 biiru 맥주|シャツ 샤츠 shatsu 셔츠|ノート 노-토 nooto 노트|チーズ 치-즈 chiizu 치즈|ソファ 소파 sofa 소파|エレベーター 에레베-타- erebeetaa 엘리베이터|カレー 카레- karee 카레|サラダ 사라다 sarada 샐러드|アイス 아이스 aisu 아이스크림|ナイフ 나이후 naifu 나이프|ペン 펜 pen 펜'};
-const KANJI_T='一|한 일|一つ|ひとつ|하나 개#二|두 이|二人|ふたり|두 사람#三|석 삼|三月|さんがつ|3월#四|넉 사|四時|よじ|4시#五|다섯 오|五日|いつか|5일#六|여섯 륙|六百|ろっぴゃく|600#七|일곱 칠|七時|しちじ|7시#八|여덟 팔|八百|はっぴゃく|800#九|아홉 구|九時|くじ|9시#十|열 십|十日|とおか|10일#百|일백 백|三百|さんびゃく|300#千|일천 천|三千|さんぜん|3000#万|일만 만|一万円|いちまんえん|1만 엔#円|둥글 원(엔)|百円|ひゃくえん|100엔#日|날 일|日本|にほん|일본#月|달 월|月曜日|げつようび|월요일#火|불 화|火曜日|かようび|화요일#水|물 수|水|みず|물#木|나무 목|木|き|나무#金|쇠 금|お金|おかね|돈#土|흙 토|土曜日|どようび|토요일#年|해 년|来年|らいねん|내년#時|때 시|時間|じかん|시간#分|나눌 분|五分|ごふん|5분#半|반 반|半分|はんぶん|절반#今|이제 금|今日|きょう|오늘#何|어찌 하|何時|なんじ|몇 시#毎|매양 매|毎日|まいにち|매일#週|주일 주|来週|らいしゅう|다음 주#上|윗 상|上|うえ|위#下|아래 하|地下鉄|ちかてつ|지하철#中|가운데 중|中国|ちゅうごく|중국#左|왼 좌|左|ひだり|왼쪽#右|오른 우|右|みぎ|오른쪽#前|앞 전|名前|なまえ|이름#後|뒤 후|午後|ごご|오후#午|낮 오|午前|ごぜん|오전#外|바깥 외|外国|がいこく|외국#東|동녘 동|東京|とうきょう|도쿄#西|서녘 서|西口|にしぐち|서쪽 출구#南|남녘 남|南|みなみ|남쪽#北|북녘 북|北|きた|북쪽#大|큰 대|大学|だいがく|대학#小|작을 소|小学生|しょうがくせい|초등학생#長|길 장|長い|ながい|길다#高|높을 고|高い|たかい|비싸다, 높다#安|편안 안|安い|やすい|싸다#新|새 신|新聞|しんぶん|신문#古|옛 고|古い|ふるい|오래되다#白|흰 백|白い|しろい|하얗다#多|많을 다|多い|おおい|많다#少|적을 소|少し|すこし|조금#山|메 산|富士山|ふじさん|후지산#川|내 천|川|かわ|강#天|하늘 천|天気|てんき|날씨#気|기운 기|元気|げんき|건강함#雨|비 우|雨|あめ|비#人|사람 인|日本人|にほんじん|일본인#男|사내 남|男の子|おとこのこ|남자아이#女|여자 녀|女の人|おんなのひと|여자#子|아들 자|子ども|こども|아이#父|아비 부|お父さん|おとうさん|아버지#母|어미 모|お母さん|おかあさん|어머니#友|벗 우|友だち|ともだち|친구#名|이름 명|有名|ゆうめい|유명함#学|배울 학|学校|がっこう|학교#生|날 생|先生|せんせい|선생님#先|먼저 선|先週|せんしゅう|지난주#校|학교 교|高校|こうこう|고등학교#語|말씀 어|日本語|にほんご|일본어#本|근본 본|本|ほん|책#書|글 서|書く|かく|쓰다#読|읽을 독|読む|よむ|읽다#聞|들을 문|聞く|きく|듣다#見|볼 견|見る|みる|보다#言|말씀 언|言う|いう|말하다#話|말씀 화|電話|でんわ|전화#行|다닐 행|銀行|ぎんこう|은행#来|올 래|来る|くる|오다#出|날 출|出口|でぐち|출구#入|들 입|入口|いりぐち|입구#食|밥 식|食べる|たべる|먹다#飲|마실 음|飲む|のむ|마시다#買|살 매|買う|かう|사다#休|쉴 휴|休み|やすみ|쉬는 날#立|설 립|立つ|たつ|서다#会|모일 회|会社|かいしゃ|회사#店|가게 점|店|みせ|가게#駅|역 역|駅|えき|역#道|길 도|道|みち|길#社|모일 사|社長|しゃちょう|사장#国|나라 국|国|くに|나라#電|번개 전|電車|でんしゃ|전철#車|수레 차|車|くるま|자동차#口|입 구|口|くち|입#目|눈 목|目|め|눈#耳|귀 이|耳|みみ|귀#手|손 수|手|て|손#足|발 족|足|あし|발#間|사이 간|人間|にんげん|인간';
-function kanjiBank(){
- const T=KANJI_T.split('#').map(x=>{const[k,h,w,r,m]=x.split('|');return{k,h,w,r,m}});
+function kanjiBank(T,lv){
  const rnd=a=>a.slice().sort(()=>Math.random()-.5);
  const near=(t,f)=>rnd(T.filter(u=>u!==t)).sort((a,b)=>Math.abs(f(a).length-f(t).length)-Math.abs(f(b).length-f(t).length)).slice(0,3);
  const share=t=>T.filter(u=>u!==t&&[...t.w].some(c=>/[一-鿿]/.test(c)&&u.w.includes(c)));
@@ -122,7 +120,7 @@ function kanjiBank(){
   const sh=share(t);const ds=rnd(sh).slice(0,2);rnd(T).forEach(u=>{if(ds.length<3&&u!==t&&!ds.includes(u))ds.push(u)});
   qs.push({id:'kj-k-'+t.k,mid:1,ob:1,nosa:1,q:t.r,sub:'\''+t.m+'\'은(는) 한자로?',options:[t.w].concat(ds.map(u=>u.w)),answer:0,hint:t.k+' = '+t.h,full:'{'+t.w+'|'+t.r+'}',ko:t.w+'('+t.r+') = '+t.m,note:''});
  });
- return {level:'한자',updated:'',kanji:1,questions:qs};
+ return {level:lv,updated:'',kanji:1,questions:qs};
 }
 
 function kanaBank(kind){
@@ -150,6 +148,9 @@ function kanaBank(kind){
 const K='nq2';
 let S={level:'N5',furi:false,count:15,qt:'mc',set:'mc15',log:[],seen:{},wrong:{}};
 try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)S=Object.assign(S,v)}catch(e){}
+if(S.level==='한자'){S.level='N5';S.kj=true}
+const isKana=l=>l==='히라가나'||l==='가타카나';
+const KEY=()=>isKana(S.level)?S.level:(S.kj?'한자 '+S.level:S.level);
 if(!S.miss)S.miss={};if(!S.st)S.st={};
 if(!S.set)S.set=(S.qt==='mix'||S.qt==='sa')?'mix20':'mc15';
 const SETS={mc15:{n:15,t:'mc',a:'15문제',b:'객관식'},mix20:{n:20,t:'mix',a:'20문제',b:'주관식 혼합'}};
@@ -164,7 +165,8 @@ const jp=s=>esc(s).replace(RE,(m,a,b)=>S.furi?'<ruby>'+a+'<rt>'+b+'</rt></ruby>'
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function load(lv){
  if(banks[lv])return Promise.resolve(banks[lv]);
- if(KN.includes(lv)){banks[lv]=lv==='한자'?kanjiBank():kanaBank(lv==='히라가나'?'h':'k');return Promise.resolve(banks[lv])}
+ if(lv==='히라가나'||lv==='가타카나'){banks[lv]=kanaBank(lv==='히라가나'?'h':'k');return Promise.resolve(banks[lv])}
+ if(lv.startsWith('한자 ')){if(loading[lv])return loading[lv];const n=lv.slice(3);return loading[lv]=fetch('data/K-'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{banks[lv]=kanjiBank(d.kanji,lv);delete loading[lv];return banks[lv]}).catch(e=>{delete loading[lv];throw e})}
  if(loading[lv])return loading[lv];
  return loading[lv]=fetch('data/'+lv+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{banks[lv]=d;delete loading[lv];return d}).catch(e=>{delete loading[lv];throw e});
 }
@@ -187,18 +189,20 @@ function pickSet(bank,n){
 }
 function home(){
  Q=[];
- const b=banks[S.level],wcount=Object.keys(S.miss).length;
+ const b=banks[KEY()],wcount=Object.keys(S.miss).length;
  const total=b?b.questions.length:0,un=b?b.questions.filter(q=>!S.seen[q.id]).length:0,nw=b?b.questions.filter(q=>q.added===b.updated).length:0;
  const hist=(S.log||[]).slice(-8).reverse();
- app.innerHTML='<section class="card"><p class="lbl">단계</p><div class="lv kn">'+KN.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div><div class="lv">'+JL.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div>'
+ app.innerHTML='<section class="card"><p class="lbl">단계</p><div class="lv kn">'+['히라가나','가타카나'].map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'<button class="chip" id="kj" aria-pressed="'+(!!S.kj&&!isKana(S.level))+'">한자</button></div><div class="lv">'+JL.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div>'
  +'<p class="lbl">문제 유형</p><div class="row">'+Object.entries(SETS).map(([k,c])=>'<button class="seg set" data-s="'+k+'" aria-pressed="'+(k===S.set)+'"><span style="display:block;font-weight:700">'+c.a+'</span><span style="display:block;font-size:13px;opacity:.75">'+c.b+'</span></button>').join('')+'</div>'
- +(KN.includes(S.level)?'<div class="info"><span>'+(S.level==='한자'?'N5 기본 한자 100자의 뜻·음, 단어 읽기 문제가 섞여 나와요.':'글자 → 읽기, 읽기 → 글자, 단어 읽기 문제가 섞여 나와요.')+'</span></div>':'<div class="info"><span>새 문제는 '+UPDATE+'에 자동으로 추가돼요.</span></div>')
+ +(isKana(S.level)?'<div class="info"><span>글자 → 읽기, 읽기 → 글자, 단어 읽기 문제가 섞여 나와요.</span></div>':S.kj?'<div class="info"><span>'+esc(S.level)+' 한자의 뜻·음, 단어 읽기 문제가 섞여 나와요. 새 한자는 '+UPDATE+'에 자동으로 추가돼요.</span></div>':'<div class="info"><span>새 문제는 '+UPDATE+'에 자동으로 추가돼요.</span></div>')
  +'<button class="go" id="start">'+(un?'새 문제 풀기':'문제 풀기')+'</button>'
  +(wcount?'<div style="height:10px"></div><button class="ghost" id="rev">오답 노트 ('+wcount+')</button>':'')
  +'<p class="err" id="err" role="alert"></p></section>'
  +'<section class="hist"><h2>최근 기록</h2>'+(hist.length?hist.map(h=>'<div class="hi"><span>'+esc(h.date)+' · '+esc(h.level)+(h.mode==='rev'?' 복습':'')+'</span><span>'+esc(h.score)+' / '+esc(h.total)+'</span></div>').join(''):'<p class="empty">아직 기록이 없어요. 첫 퀴즈를 풀어 보세요.</p>')+'</section>'
  +'<p class="note">기록은 이 기기의 브라우저에 저장돼요.<br>홈 화면 아이콘을 삭제하면 기록도 함께 지워질 수 있어요.<br>버전 '+VER+'</p><p class="note"><button class="hb" id="chk">업데이트 확인</button> <span id="chkmsg"></span></p>';
- app.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{S.level=x.dataset.l;save();home();if(!banks[S.level])load(S.level).then(()=>{if(!Q.length)home()}).catch(()=>{})});
+ const relo=()=>{save();home();const k=KEY();if(!banks[k])load(k).then(()=>{if(!Q.length)home()}).catch(()=>{})};
+ app.querySelectorAll('.chip[data-l]').forEach(x=>x.onclick=()=>{S.level=x.dataset.l;if(!isKana(S.level))S.lastN=S.level;relo()});
+ document.getElementById('kj').onclick=()=>{if(isKana(S.level)){S.level=S.lastN||'N5';S.kj=true}else S.kj=!S.kj;relo()};
  app.querySelectorAll('.seg.set').forEach(x=>x.onclick=()=>{S.set=x.dataset.s;applySet();save();app.querySelectorAll('.seg.set').forEach(y=>y.setAttribute('aria-pressed',y===x))});
  document.getElementById('start').onclick=()=>start('new');
  const rv=document.getElementById('rev');if(rv)rv.onclick=()=>notebook();
@@ -207,7 +211,7 @@ function home(){
 async function start(m){
  const err=document.getElementById('err');
  if(m==='note'){const L=noteList();if(!L.length)return;mode='note';Q=L.slice(0,S.count).map(x=>prep(Object.assign({},x.q,{lv:x.lv})));assignTypes();order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();return}
- let b;try{b=await load(S.level)}catch(e){if(err)err.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
+ let b;try{b=await load(KEY())}catch(e){if(err)err.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
  mode=m;
  const src=pickSet(b,S.count);
  if(!src.length){if(err)err.textContent='풀 문제가 없어요.';return}
@@ -215,7 +219,7 @@ async function start(m){
 }
 function show(){
  const q=Q[order[pos]];
- app.innerHTML='<section class="card"><div class="top"><span>'+esc(q.lv||S.level)+' · '+(round===1?(mode==='note'?'오답 노트':'1회차'):'틀린 문제 다시 · '+round+'회차')+'</span><span>'+(pos+1)+' / '+order.length+'</span></div><div class="bar"><i style="transform:scaleX('+(pos/order.length)+')"></i></div>'
+ app.innerHTML='<section class="card"><div class="top"><span>'+esc(q.lv||KEY())+' · '+(round===1?(mode==='note'?'오답 노트':'1회차'):'틀린 문제 다시 · '+round+'회차')+'</span><span>'+(pos+1)+' / '+order.length+'</span></div><div class="bar"><i style="transform:scaleX('+(pos/order.length)+')"></i></div>'
  +'<p class="q jp'+(q.big?' big':q.mid?' mid':'')+'">'+jp(q.q)+'</p>'+(q.sub?'<p class="qs">'+esc(q.sub)+'</p>':'')
  +'<div class="hintrow"><button class="hb" id="hb">힌트</button><span class="ht" id="ht"></span></div>'
  +(q.t==='sa'?'<form class="ans" id="af" autocomplete="off"><input id="ai" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="'+esc(q.ph||'히라가나나 한자로 입력')+'" aria-label="답 입력"><button type="submit">확인</button></form><p class="err" id="aerr" role="alert" style="margin:0 0 8px"></p>'
@@ -239,7 +243,7 @@ function pick(i){
 const KEYS=['id','q','sub','options','answer','hint','full','ko','note','acc','strict','ph','big','mid','ob','nosa'];
 function snap(q){const o={};KEYS.forEach(k=>{if(q[k]!==undefined)o[k]=q[k]});return o}
 let undo=null;
-function track(q,ok){const lv=q.lv||S.level,st=S.st[lv]=S.st[lv]||{a:0,w:0};st.a++;if(!ok)st.w++;
+function track(q,ok){const lv=q.lv||KEY(),st=S.st[lv]=S.st[lv]||{a:0,w:0};st.a++;if(!ok)st.w++;
  const m=S.miss[q.id];undo={id:q.id,lv,prev:m?JSON.parse(JSON.stringify(m)):null};
  if(!ok)S.miss[q.id]={n:(m?m.n:0)+1,s:0,last:today(),lv,q:snap(q)};
  else if(m){m.s=(m.s||0)+1;if(m.s>=2)delete S.miss[q.id]}
@@ -259,7 +263,7 @@ function answer(ok,typed){
 }
 function end(){
  const total=order.length,got=total-wrong.length;
- if(round===1){S.log=(S.log||[]).concat([{date:today(),level:mode==='note'?'오답 노트':S.level,score:first,total:Q.length,mode}]).slice(-60);save()}
+ if(round===1){S.log=(S.log||[]).concat([{date:today(),level:mode==='note'?'오답 노트':KEY(),score:first,total:Q.length,mode}]).slice(-60);save()}
  app.innerHTML='<section class="card"><div class="big"><p class="lbl">'+(round===1?'1회차 결과':round+'회차 결과')+'</p><p class="s">'+got+' <span>/ '+total+'</span></p></div>'
  +(wrong.length?'<p class="empty" style="text-align:center;margin:0 0 14px">틀린 '+wrong.length+'문제를 바로 다시 풀어요.</p><button class="go" id="rb">틀린 문제 다시 풀기</button>'
  :'<p style="text-align:center;margin:0 0 14px">'+(round===1?'전부 맞혔어요':'틀렸던 문제까지 모두 맞혔어요 · 1회차 '+first+' / '+Q.length)+'</p><button class="go" id="nw">새 문제 풀기</button>')
@@ -275,7 +279,7 @@ function noteList(){return Object.entries(S.miss).map(([id,m])=>Object.assign({i
 function analyze(L){const ch={},gr={},wd={};
  L.forEach(m=>{const q=m.q,w=m.n,kana=m.lv==='히라가나'||m.lv==='가타카나';let cs=[];
   if(kana){const t=String(q.full||'').split(' — ')[0].replace(/[ーっッ\s]/g,'');cs=t.match(/.[ゃゅょャュョ]?/g)||[]}
-  else if(m.lv==='한자')cs=[q.id.split('-').pop()];
+  else if(String(m.lv).startsWith('한자'))cs=[q.id.split('-').pop()];
   else cs=String(q.options[q.answer]).replace(RE,'$1').match(/[一-鿿]/g)||[];
   new Set(cs).forEach(c=>ch[c]=(ch[c]||0)+w);
   let word='';
@@ -283,13 +287,13 @@ function analyze(L){const ch={},gr={},wd={};
   else if(m.lv==='한자'){if(!q.id.startsWith('kj-m-'))word=String(q.full)}
   else{const a=String(q.options[q.answer]);if(!/[\uac00-\ud7a3]/.test(a)&&a.replace(RE,'$1').length>=2&&a.replace(RE,'$1').length<=10)word=a}
   if(word)wd[word]=(wd[word]||0)+w;
-  if(!kana&&m.lv!=='한자'){const n=String(q.note||'');const g=n.match(/[～~][ぁ-んァ-ヶ一-龯ー]+/);const lb=(n.match(/(가능형|의지형|피해 수동|수동|사역|존경어|겸양어|양태|전문|て형|ない형|た형|수수표현)/)||[])[1];const k=g?g[0].replace('~','～'):lb;if(k)gr[k]=(gr[k]||0)+w}});
+  if(!kana&&!String(m.lv).startsWith('한자')){const n=String(q.note||'');const g=n.match(/[～~][ぁ-んァ-ヶ一-龯ー]+/);const lb=(n.match(/(가능형|의지형|피해 수동|수동|사역|존경어|겸양어|양태|전문|て형|ない형|た형|수수표현)/)||[])[1];const k=g?g[0].replace('~','～'):lb;if(k)gr[k]=(gr[k]||0)+w}});
  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
  return {ch:top(ch).slice(0,16),gr:top(gr).slice(0,10),wd:top(wd).slice(0,12)}}
 function notebook(){
  Q=[];const all=Object.values(S.miss),lvs=[...new Set(all.map(m=>m.lv))];if(nf!=='전체'&&!lvs.includes(nf))nf='전체';
  const L=noteList(),A=analyze(L);
- const rates=LV.filter(l=>S.st[l]&&S.st[l].a).map(l=>{const st=S.st[l],r=Math.round((st.a-st.w)/st.a*100);return '<div class="rate"><span>'+esc(l)+'</span><span class="t"><i style="width:'+r+'%"></i></span><span>정답률 '+r+'%</span></div>'}).join('');
+ const rates=Object.keys(S.st).filter(l=>S.st[l]&&S.st[l].a).sort((a,b)=>LV.indexOf(a.replace('한자 ',''))-LV.indexOf(b.replace('한자 ',''))||a.length-b.length).map(l=>{const st=S.st[l],r=Math.round((st.a-st.w)/st.a*100);return '<div class="rate"><span>'+esc(l)+'</span><span class="t"><i style="width:'+r+'%"></i></span><span>정답률 '+r+'%</span></div>'}).join('');
  app.innerHTML='<section class="card nb">'
  +(rates?'<h2>단계별 정답률</h2>'+rates:'')
  +(lvs.length>1?'<h2>보기</h2><div class="flt">'+['전체'].concat(lvs).map(l=>'<button data-f="'+esc(l)+'" aria-pressed="'+(l===nf)+'">'+esc(l)+'</button>').join('')+'</div>':'')
@@ -307,14 +311,14 @@ furiEl.onchange=()=>{S.furi=furiEl.checked;save();if(app.querySelector('.nb')){n
  qe.innerHTML=jp(q.q);app.querySelectorAll('.op span').forEach((s,i)=>s.innerHTML=jp(q.options[i]));const f=app.querySelector('.ex .f');if(f)f.innerHTML=jp(q.full)};
 
 home();
-load(S.level).then(()=>{if(!Q.length)home()}).catch(()=>{const e=document.getElementById('err');if(e)e.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'});
+load(KEY()).then(()=>{if(!Q.length)home()}).catch(()=>{const e=document.getElementById('err');if(e)e.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'});
 const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));
 idle(()=>JL.forEach(l=>load(l).catch(()=>{})));
 let reg=null,reloading=false;
 const hadCtrl=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
 const inQuiz=()=>!!app.querySelector('.op');
 function showUpd(){document.getElementById('upd').innerHTML='<div class="upd"><span>새 버전이 있어요</span><button id="updb">지금 업데이트</button></div>';document.getElementById('updb').onclick=()=>{reloading=true;location.reload()}}
-async function refreshData(){for(const k in banks)delete banks[k];try{await load(S.level)}catch(e){}if(!inQuiz()&&!Q.length)home();JL.forEach(l=>load(l).catch(()=>{}))}
+async function refreshData(){for(const k in banks)delete banks[k];try{await load(KEY())}catch(e){}if(!inQuiz()&&!Q.length)home();JL.forEach(l=>load(l).catch(()=>{}))}
 async function checkUpdate(){const m=document.getElementById('chkmsg');if(m)m.textContent='확인 중…';
  try{if(reg)await reg.update()}catch(e){}
  await refreshData();
