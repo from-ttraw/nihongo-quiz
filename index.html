@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="일본어 퀴즈">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>매일 일본어 퀴즈</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="data/N5.json" as="fetch" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f7f5ef;--paper:#fffefb;--ink:#1b1a17;--soft:#6b6860;--line:#e6e1d4;--grid:#efe9db;
+--red:#d6402a;--redbg:#fbe7e2;--redink:#9e2a18;--ok:#1f7a4d;--okbg:#e3f3ea;--okln:#9fd3b6}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--paper:#1d1c1a;--ink:#ecebe6;--soft:#a3a198;--line:#2e2c28;--grid:#22211e;
+--redbg:#3a1d17;--redink:#f3a99a;--ok:#7fd6a7;--okbg:#14301f;--okln:#2f6646}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Zen Kaku Gothic New",system-ui,-apple-system,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.jp{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Noto Sans KR",sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(48px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.seal{flex:none;width:48px;height:48px;border:2.5px solid var(--red);border-radius:10px;color:var(--red);display:grid;place-items:center;font:700 17px/1 "Zen Kaku Gothic New",sans-serif;transform:rotate(-4deg);background:var(--paper)}
+h1{font-size:22px;line-height:1.2;margin:0;font-weight:700}
+.sub{font-size:13px;color:var(--soft);margin:2px 0 0}
+.sw{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);cursor:pointer;user-select:none;min-height:44px}
+.sw input{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.sw input:checked{background:var(--red)}.sw input:checked::after{transform:translateX(18px)}
+.sw input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.lbl{font-size:13px;color:var(--soft);margin:0 0 8px}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:20px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.chip{min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;font:700 17px "Zen Kaku Gothic New",sans-serif}
+.chip[aria-pressed=true]{border-color:var(--red);background:var(--redbg);color:var(--redink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.seg{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent}
+.seg[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.go{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:17px;font-weight:700}
+.ghost{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:transparent;font-size:16px;font-weight:500}
+.info{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:14px;color:var(--soft);line-height:1.6}
+.info b{color:var(--ink);font-weight:500}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:10px 0 22px}.bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left;transition:transform .3s}
+.q{font-size:clamp(20px,5.4vw,24px);line-height:1.7;margin:0 0 4px;font-weight:500}
+.qs{font-size:15px;color:var(--soft);margin:0 0 4px}
+ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
+.hintrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.hb{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:transparent;font-size:13px}
+.ht{font-size:14px;color:var(--soft)}
+.op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;min-height:56px;border-radius:14px;border:1px solid var(--line);background:transparent;font-size:18px}
+.op b{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 13px "Noto Sans KR",sans-serif;color:var(--soft)}
+.op.ok{border-color:var(--okln);background:var(--okbg);color:var(--ok)}.op.ok b{border-color:var(--ok);color:var(--ok)}
+.op.ng{border-color:var(--red);background:var(--redbg);color:var(--redink)}.op.ng b{border-color:var(--red);color:var(--redink)}
+.op.dim{color:var(--soft)}
+.verdict{font-weight:700;margin:12px 0 8px}
+.ex{background:var(--bg);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.ex .f{font-size:18px;line-height:1.8;margin:0}.ex .k{font-size:15px;color:var(--soft);margin:4px 0 0}
+.ex .n{font-size:14px;line-height:1.7;color:var(--soft);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.big{text-align:center;padding:8px 0 18px}.big p{margin:0}.big .s{font-size:52px;font-weight:700;line-height:1.1}.big .s span{font-size:22px;color:var(--soft)}
+.hist{margin-top:22px}.hist h2{font-size:16px;margin:0 0 8px}
+.hi{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.hi span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{font-size:14px;color:var(--soft)}
+.err{color:var(--redink);font-size:14px;margin:10px 0 0}
+.note{font-size:12px;color:var(--soft);text-align:center;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.bar i,.sw input,.sw input::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="seal" id="seal">N5</div>
+<div><h1>매일 일본어 퀴즈</h1><p class="sub">한 번 풀고, 틀린 문제는 다시</p></div>
+<label class="sw" for="furi">후리가나<input type="checkbox" id="furi" role="switch"></label>
+</header>
+<main id="app"><section class="card"><p class="empty">불러오는 중…</p></section></main>
+</div>
+<script>
+{
+const LV=['N5','N4','N3','N2','N1'],UPDATE='매일 오전 6시(한국 시간)';
+const K='nq2';
+let S={level:'N5',furi:false,count:15,log:[],seen:{},wrong:{}};
+try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const banks={},loading={};
+let Q=[],order=[],pos=0,round=1,wrong=[],first=0,mode='new';
+const app=document.getElementById('app'),seal=document.getElementById('seal'),furiEl=document.getElementById('furi');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RE=/\{([^|{}]+)\|([^{}]+)\}/g;
+const jp=s=>esc(s).replace(RE,(m,a,b)=>S.furi?'<ruby>'+a+'<rt>'+b+'</rt></ruby>':a).replace(/」 /g,'」<br>');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function load(lv){
+ if(banks[lv])return Promise.resolve(banks[lv]);
+ if(loading[lv])return loading[lv];
+ return loading[lv]=fetch('data/'+lv+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{banks[lv]=d;delete loading[lv];return d}).catch(e=>{delete loading[lv];throw e});
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function prep(q){const idx=shuffle([0,1,2,3]);return Object.assign({},q,{options:idx.map(i=>q.options[i]),answer:idx.indexOf(q.answer)})}
+function pickSet(bank,n){
+ const seen=S.seen||{},qs=bank.questions;
+ const unseen=shuffle(qs.filter(q=>!seen[q.id])).sort((a,b)=>(b.added||'').localeCompare(a.added||''));
+ const rest=shuffle(qs.filter(q=>seen[q.id])).sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0));
+ return shuffle(unseen.concat(rest).slice(0,n));
+}
+function home(){
+ Q=[];seal.textContent=S.level;
+ const b=banks[S.level],wcount=b?b.questions.filter(q=>S.wrong[q.id]).length:0;
+ const total=b?b.questions.length:0,un=b?b.questions.filter(q=>!S.seen[q.id]).length:0,nw=b?b.questions.filter(q=>q.added===b.updated).length:0;
+ const hist=(S.log||[]).slice(-8).reverse();
+ app.innerHTML='<section class="card"><p class="lbl">급수</p><div class="lv">'+LV.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div>'
+ +'<p class="lbl">문제 수</p><div class="row">'+[10,15,20].map(n=>'<button class="seg" data-n="'+n+'" aria-pressed="'+(n===S.count)+'">'+n+'문제</button>').join('')+'</div>'
+ +'<div class="info"><span><b>새 문제는 '+UPDATE+'에 자동으로 추가돼요.</b><br>'+(b?esc(S.level)+' 문제 '+total+'개 · 안 푼 문제 '+un+'개 · 최근 추가 '+nw+'개 ('+esc(b.updated)+')':'문제를 불러오는 중…')+'</span></div>'
+ +'<button class="go" id="start">'+(un?'새 문제 풀기':'문제 풀기')+'</button>'
+ +(wcount?'<div style="height:10px"></div><button class="ghost" id="rev">틀렸던 문제 복습 ('+wcount+')</button>':'')
+ +'<p class="err" id="err" role="alert"></p></section>'
+ +'<section class="hist"><h2>최근 기록</h2>'+(hist.length?hist.map(h=>'<div class="hi"><span>'+esc(h.date)+' · '+esc(h.level)+(h.mode==='rev'?' 복습':'')+'</span><span>'+esc(h.score)+' / '+esc(h.total)+'</span></div>').join(''):'<p class="empty">아직 기록이 없어요. 첫 퀴즈를 풀어 보세요.</p>')+'</section>'
+ +'<p class="note">기록은 이 기기의 브라우저에 저장돼요.</p>';
+ app.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{S.level=x.dataset.l;save();home();if(!banks[S.level])load(S.level).then(()=>{if(!Q.length)home()}).catch(()=>{})});
+ app.querySelectorAll('.seg').forEach(x=>x.onclick=()=>{S.count=+x.dataset.n;save();app.querySelectorAll('.seg').forEach(y=>y.setAttribute('aria-pressed',y===x))});
+ document.getElementById('start').onclick=()=>start('new');
+ const rv=document.getElementById('rev');if(rv)rv.onclick=()=>start('rev');
+}
+async function start(m){
+ const err=document.getElementById('err');
+ let b;try{b=await load(S.level)}catch(e){if(err)err.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
+ mode=m;
+ const src=m==='rev'?shuffle(b.questions.filter(q=>S.wrong[q.id])).slice(0,S.count):pickSet(b,S.count);
+ if(!src.length){if(err)err.textContent='풀 문제가 없어요.';return}
+ Q=src.map(prep);order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();
+}
+function show(){
+ const q=Q[order[pos]];
+ app.innerHTML='<section class="card"><div class="top"><span>'+esc(S.level)+' · '+(round===1?(mode==='rev'?'복습':'1회차'):'틀린 문제 다시 · '+round+'회차')+'</span><span>'+(pos+1)+' / '+order.length+'</span></div><div class="bar"><i style="transform:scaleX('+(pos/order.length)+')"></i></div>'
+ +'<p class="q jp">'+jp(q.q)+'</p>'+(q.sub?'<p class="qs">'+esc(q.sub)+'</p>':'')
+ +'<div class="hintrow"><button class="hb" id="hb">힌트</button><span class="ht" id="ht"></span></div><div id="ops">'
+ +q.options.map((o,i)=>'<button class="op jp" data-i="'+i+'"><b>'+'ABCD'[i]+'</b><span>'+jp(o)+'</span></button>').join('')+'</div><div id="fb"></div></section>'
+ +'<p class="note"><button class="hb" id="quit">처음 화면으로</button></p>';
+ document.getElementById('hb').onclick=()=>{document.getElementById('ht').textContent=q.hint||''};
+ document.getElementById('quit').onclick=home;
+ document.getElementById('ops').onclick=e=>{const b=e.target.closest('.op');if(b)pick(+b.dataset.i)};
+ window.scrollTo(0,0);
+}
+function pick(i){
+ const q=Q[order[pos]],btns=[...app.querySelectorAll('.op')];if(btns[0].dataset.done)return;
+ btns.forEach((x,k)=>{x.dataset.done=1;if(k!==q.answer&&k!==i)x.classList.add('dim')});
+ const ok=i===q.answer;btns[q.answer].classList.add('ok');
+ if(round===1){S.seen[q.id]=(S.seen[q.id]||0)+1;if(ok){first++;delete S.wrong[q.id]}else S.wrong[q.id]=1;save()}
+ if(!ok){btns[i].classList.add('ng');wrong.push(order[pos])}
+ app.querySelector('.bar i').style.transform='scaleX('+((pos+1)/order.length)+')';
+ const fb=document.getElementById('fb');
+ fb.innerHTML='<p class="verdict" style="color:'+(ok?'var(--ok)':'var(--redink)')+'">'+(ok?'정답이에요':'아쉬워요')+'</p><div class="ex"><p class="f jp">'+jp(q.full)+'</p><p class="k">'+esc(q.ko)+'</p>'+(q.note?'<p class="n">'+esc(q.note)+'</p>':'')+'</div><button class="ghost" id="nx">'+(pos+1<order.length?'다음 문제':'결과 보기')+'</button>';
+ const nx=document.getElementById('nx');nx.onclick=()=>{pos++;pos<order.length?show():end()};
+ nx.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function end(){
+ const total=order.length,got=total-wrong.length;
+ if(round===1){S.log=(S.log||[]).concat([{date:today(),level:S.level,score:first,total:Q.length,mode}]).slice(-60);save()}
+ app.innerHTML='<section class="card"><div class="big"><p class="lbl">'+(round===1?'1회차 결과':round+'회차 결과')+'</p><p class="s">'+got+' <span>/ '+total+'</span></p></div>'
+ +(wrong.length?'<p class="empty" style="text-align:center;margin:0 0 14px">틀린 '+wrong.length+'문제를 바로 다시 풀어요.</p><button class="go" id="rb">틀린 문제 다시 풀기</button>'
+ :'<p style="text-align:center;margin:0 0 14px">'+(round===1?'전부 맞혔어요':'틀렸던 문제까지 모두 맞혔어요 · 1회차 '+first+' / '+Q.length)+'</p><button class="go" id="nw">새 문제 풀기</button>')
+ +'<div style="height:10px"></div><button class="ghost" id="hm">처음 화면으로</button></section>';
+ const rb=document.getElementById('rb');if(rb)rb.onclick=()=>{order=shuffle(wrong.slice());wrong=[];pos=0;round++;show()};
+ const nw=document.getElementById('nw');if(nw)nw.onclick=()=>start('new');
+ document.getElementById('hm').onclick=home;
+ window.scrollTo(0,0);
+}
+furiEl.checked=S.furi;
+furiEl.onchange=()=>{S.furi=furiEl.checked;save();const qe=app.querySelector('.q');if(!qe||!Q.length)return;const q=Q[order[pos]];
+ qe.innerHTML=jp(q.q);app.querySelectorAll('.op span').forEach((s,i)=>s.innerHTML=jp(q.options[i]));const f=app.querySelector('.ex .f');if(f)f.innerHTML=jp(q.full)};
+home();
+load(S.level).then(()=>{if(!Q.length)home()}).catch(()=>{const e=document.getElementById('err');if(e)e.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'});
+const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));
+idle(()=>LV.forEach(l=>load(l).catch(()=>{})));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
