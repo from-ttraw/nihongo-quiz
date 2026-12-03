@@ -18,9 +18,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:#f7f5ef;--paper:#fffefb;--ink:#1b1a17;--soft:#6b6860;--line:#e6e1d4;--grid:#efe9db;
---red:#d6402a;--redbg:#fbe7e2;--redink:#9e2a18;--ok:#1f7a4d;--okbg:#e3f3ea;--okln:#9fd3b6}
+--red:#d6402a;--brown:#4a3426;--redbg:#fbe7e2;--redink:#9e2a18;--ok:#1f7a4d;--okbg:#e3f3ea;--okln:#9fd3b6}
 @media(prefers-color-scheme:dark){:root{--bg:#141413;--paper:#1d1c1a;--ink:#ecebe6;--soft:#a3a198;--line:#2e2c28;--grid:#22211e;
---redbg:#3a1d17;--redink:#f3a99a;--ok:#7fd6a7;--okbg:#14301f;--okln:#2f6646}}
+--redbg:#3a1d17;--brown:#c9a98f;--redink:#f3a99a;--ok:#7fd6a7;--okbg:#14301f;--okln:#2f6646}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Zen Kaku Gothic New",system-ui,-apple-system,sans-serif;overflow-x:clip;
@@ -28,7 +28,7 @@ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradien
 .jp{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Noto Sans KR",sans-serif}
 .wrap{max-width:640px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(48px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.seal{flex:none;width:56px;height:56px;border:2.5px solid var(--red);border-radius:10px;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:700 15px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:-.04em;transform:rotate(-4deg);background:var(--paper)}
+.seal{flex:none;width:64px;height:56px;border:2px solid var(--brown);border-radius:10px;color:var(--brown);display:grid;place-items:center;padding:0 6px;font:700 14px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:0;white-space:nowrap;background:var(--paper)}
 h1{font-size:22px;line-height:1.2;margin:0;font-weight:700}
 .sub{font-size:13px;color:var(--soft);margin:2px 0 0}
 .sw{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);cursor:pointer;user-select:none;min-height:44px}
@@ -91,7 +91,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const LV=['N5','N4','N3','N2','N1'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.04b';
+const LV=['N5','N4','N3','N2','N1'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.04c';
 const K='nq2';
 let S={level:'N5',furi:false,count:15,log:[],seen:{},wrong:{}};
 try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)S=Object.assign(S,v)}catch(e){}
