@@ -72,7 +72,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 .ex .f{font-size:18px;line-height:1.8;margin:0}.ex .k{font-size:15px;color:var(--soft);margin:4px 0 0}
 .ex .n{font-size:14px;line-height:1.7;color:var(--soft);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .big{text-align:center;padding:8px 0 18px}.big p{margin:0}.big .s{font-size:52px;font-weight:700;line-height:1.1}.big .s span{font-size:22px;color:var(--soft)}
-.hist{margin-top:22px}.hist h2{font-size:16px;margin:0 0 8px}
+.hist{margin-top:22px}.lastb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-size:15px;line-height:1.5}.lastb .sc{font-size:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.hist h2{font-size:16px;margin:0 0 8px}
 .hi{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
 .hi span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .empty{font-size:14px;color:var(--soft)}
@@ -105,7 +105,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['히라가나','가타카나','한자'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.05i';
+const KN=['히라가나','가타카나','한자'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.05j';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
@@ -186,6 +186,7 @@ function assignTypes(){const el=Q.map((q,i)=>canSA(q)?i:-1).filter(i=>i>=0);
  Q.forEach(q=>q.t='mc');
  if(S.qt==='sa')el.forEach(i=>Q[i].t='sa');
  else if(S.qt==='mix'){const n=Math.min(el.length,Math.round(Q.length*0.3));shuffle(el).slice(0,n).forEach(i=>Q[i].t='sa')}}
+function newRun(lv){S.last={date:today(),level:lv,items:[]};save()}
 function pickSet(bank,n){
  const seen=S.seen||{},qs=bank.questions;
  const unseen=shuffle(qs.filter(q=>!seen[q.id])).sort((a,b)=>(b.added||'').localeCompare(a.added||''));
@@ -203,6 +204,7 @@ function home(){
  +'<button class="go" id="start">'+(un?'새 문제 풀기':'문제 풀기')+'</button>'
  +(wcount?'<div style="height:10px"></div><button class="ghost" id="rev">오답 노트 ('+wcount+')</button>':'')
  +'<p class="err" id="err" role="alert"></p></section>'
+ +(S.last&&S.last.items&&S.last.items.length?'<section class="hist"><h2>직전 풀이</h2><button class="lastb" id="lastb"><span><b>'+esc(S.last.level)+'</b> · '+esc(S.last.date)+'<br><span style="color:var(--soft);font-size:14px">문제와 내 답, 정답을 한번에 보기</span></span><span class="sc">'+S.last.items.filter(x=>x.ok).length+' / '+S.last.items.length+'</span></button></section>':'')
  +'<p class="note">기록은 이 기기의 브라우저에 저장돼요.<br>홈 화면 아이콘을 삭제하면 기록도 함께 지워질 수 있어요.<br>버전 '+VER+'</p><p class="note"><button class="hb" id="chk">업데이트 확인</button> <span id="chkmsg"></span></p>';
  const relo=()=>{save();home();const k=KEY();if(!banks[k])load(k).then(()=>{if(!Q.length)home()}).catch(()=>{})};
  app.querySelectorAll('.chip[data-l]').forEach(x=>x.onclick=()=>{S.level=x.dataset.l;if(!isKana(S.level))S.lastN=S.level;relo()});
@@ -212,15 +214,16 @@ function home(){
  document.getElementById('start').onclick=()=>start('new');
  const rv=document.getElementById('rev');if(rv)rv.onclick=()=>notebook();
  document.getElementById('chk').onclick=checkUpdate;
+ const lb=document.getElementById('lastb');if(lb)lb.onclick=()=>review(false);
 }
 async function start(m){
  const err=document.getElementById('err');
- if(m==='note'){const L=noteList();if(!L.length)return;mode='note';Q=L.slice(0,S.count).map(x=>prep(Object.assign({},x.q,{lv:x.lv})));assignTypes();order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();return}
+ if(m==='note'){const L=noteList();if(!L.length)return;mode='note';newRun('오답 노트');Q=L.slice(0,S.count).map(x=>prep(Object.assign({},x.q,{lv:x.lv})));assignTypes();order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();return}
  let b;try{b=await load(KEY())}catch(e){if(err)err.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
  mode=m;
  const src=pickSet(b,S.count);
  if(!src.length){if(err)err.textContent='풀 문제가 없어요.';return}
- Q=src.map(prep);assignTypes();order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();
+ newRun(KEY());Q=src.map(prep);assignTypes();order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();
 }
 function show(){
  const q=Q[order[pos]];
@@ -243,7 +246,7 @@ function pick(i){
  const q=Q[order[pos]],btns=[...app.querySelectorAll('.op')];if(btns[0].dataset.done)return;
  btns.forEach((x,k)=>{x.dataset.done=1;if(k!==q.answer&&k!==i)x.classList.add('dim')});
  const ok=i===q.answer;btns[q.answer].classList.add('ok');if(!ok)btns[i].classList.add('ng');
- answer(ok);
+ answer(ok,q.options[i]);
 }
 const KEYS=['id','q','sub','options','answer','hint','full','ko','note','acc','strict','ph','big','mid','ob','nosa'];
 function snap(q){const o={};KEYS.forEach(k=>{if(q[k]!==undefined)o[k]=q[k]});return o}
@@ -256,13 +259,14 @@ function track(q,ok){const lv=q.lv||KEY(),st=S.st[lv]=S.st[lv]||{a:0,w:0};st.a++
 function record(q,ok){if(round===1){S.seen[q.id]=(S.seen[q.id]||0)+1;if(ok)first++;track(q,ok);save()}if(!ok)wrong.push(order[pos])}
 function answer(ok,typed){
  const q=Q[order[pos]];record(q,ok);
+ if(round===1){S.last=S.last||{items:[]};S.last.items.push({q:snap(q),mine:String(typed??''),ok,t:q.t});S.last.score=first;save()}
  if(q.t==='sa'){const ai=document.getElementById('ai');ai.dataset.done=1;ai.readOnly=true;ai.classList.add(ok?'ok':'ng');ai.blur();app.querySelector('#af button').disabled=true}
  app.querySelector('.bar i').style.transform='scaleX('+((pos+1)/order.length)+')';
  const fb=document.getElementById('fb');
  const corr=q.t==='sa'&&!ok?'<p class="mine">정답: <span class="jp" style="color:var(--ink);font-size:17px">'+jp(q.options[q.answer])+'</span></p><button class="ovr" id="ovr">맞게 쓴 거예요</button>':'';
  fb.innerHTML='<p class="verdict" style="color:'+(ok?'var(--ok)':'var(--redink)')+'">'+(ok?'정답이에요':'아쉬워요')+'</p>'+corr+'<div class="ex"><p class="f jp">'+jp(q.full)+'</p><p class="k">'+kt(q.ko)+'</p>'+(q.note?'<p class="n">'+kt(q.note)+'</p>':'')+'</div><button class="ghost" id="nx">'+(pos+1<order.length?'다음 문제':'결과 보기')+'</button>';
  const nx=document.getElementById('nx');nx.onclick=()=>{pos++;pos<order.length?show():end()};
- const ov=document.getElementById('ovr');if(ov)ov.onclick=()=>{wrong=wrong.filter(x=>x!==order[pos]);if(round===1&&undo&&undo.id===q.id){first++;const st=S.st[undo.lv];if(st)st.w--;if(undo.prev)S.miss[q.id]=undo.prev;else delete S.miss[q.id];const m=S.miss[q.id];if(m){m.s=(m.s||0)+1;if(m.s>=2)delete S.miss[q.id]}save()}
+ const ov=document.getElementById('ovr');if(ov)ov.onclick=()=>{if(round===1&&S.last&&S.last.items.length){const it=S.last.items[S.last.items.length-1];it.ok=true;it.fixed=1}wrong=wrong.filter(x=>x!==order[pos]);if(round===1&&undo&&undo.id===q.id){first++;const st=S.st[undo.lv];if(st)st.w--;if(undo.prev)S.miss[q.id]=undo.prev;else delete S.miss[q.id];const m=S.miss[q.id];if(m){m.s=(m.s||0)+1;if(m.s>=2)delete S.miss[q.id]}save()}
   const ai=document.getElementById('ai');ai.classList.remove('ng');ai.classList.add('ok');const v=fb.querySelector('.verdict');v.textContent='정답으로 처리했어요';v.style.color='var(--ok)';ov.remove()};
  nx.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
@@ -272,13 +276,24 @@ function end(){
  app.innerHTML='<section class="card"><div class="big"><p class="lbl">'+(round===1?'1회차 결과':round+'회차 결과')+'</p><p class="s">'+got+' <span>/ '+total+'</span></p></div>'
  +(wrong.length?'<p class="empty" style="text-align:center;margin:0 0 14px">틀린 '+wrong.length+'문제를 바로 다시 풀어요.</p><button class="go" id="rb">틀린 문제 다시 풀기</button>'
  :'<p style="text-align:center;margin:0 0 14px">'+(round===1?'전부 맞혔어요':'틀렸던 문제까지 모두 맞혔어요 · 1회차 '+first+' / '+Q.length)+'</p><button class="go" id="nw">새 문제 풀기</button>')
- +'<div style="height:10px"></div><button class="ghost" id="hm">처음 화면으로</button></section>';
+ +'<div style="height:10px"></div><button class="ghost" id="rvw">문제와 답 한번에 보기</button><div style="height:10px"></div><button class="ghost" id="hm">처음 화면으로</button></section>';
+ document.getElementById('rvw').onclick=()=>review(false);
  const rb=document.getElementById('rb');if(rb)rb.onclick=()=>{order=shuffle(wrong.slice());wrong=[];pos=0;round++;show()};
  const nw=document.getElementById('nw');if(nw){if(mode==='note'){nw.textContent='오답 노트 보기';nw.onclick=()=>notebook()}else nw.onclick=()=>start('new')}
  document.getElementById('hm').onclick=home;
  window.scrollTo(0,0);
 }
 
+function review(onlyWrong){
+ Q=[];const R=S.last,items=R.items.map((x,i)=>Object.assign({n:i+1},x)).filter(x=>!onlyWrong||!x.ok);const wc=R.items.filter(x=>!x.ok).length;
+ app.innerHTML='<section class="card nb"><h2>직전 풀이 · '+esc(R.level)+'</h2><p class="empty" style="margin:-4px 0 12px">'+esc(R.date)+' · '+R.items.filter(x=>x.ok).length+' / '+R.items.length+' 정답</p>'
+ +(wc?'<div class="flt"><button data-w="0" aria-pressed="'+!onlyWrong+'">전체</button><button data-w="1" aria-pressed="'+!!onlyWrong+'">틀린 문제만 ('+wc+')</button></div>':'')
+ +items.map(x=>{const q=x.q,ans=q.options[q.answer];return '<details class="mi"><summary><div class="h"><span>'+x.n+'번'+(x.t==='sa'?' · 주관식':'')+'</span><b style="color:'+(x.ok?'var(--ok)':'var(--redink)')+'">'+(x.ok?(x.fixed?'정답 처리':'정답'):'오답')+'</b></div><div class="qq jp">'+jp(q.q)+'</div>'+(q.sub?'<div class="aa">'+kt(q.sub)+'</div>':'')
+  +'<div class="aa">내 답: <span class="jp" style="color:'+(x.ok?'var(--ok)':'var(--redink)')+'">'+(x.t==='sa'?esc(x.mine):jp(x.mine))+'</span></div>'+(x.ok?'':'<div class="aa">정답: <span class="jp" style="color:var(--ink)">'+jp(ans)+'</span></div>')+'</summary><div class="ex"><p class="f jp">'+jp(q.full)+'</p><p class="k">'+kt(q.ko)+'</p>'+(q.note?'<p class="n">'+kt(q.note)+'</p>':'')+'</div></details>'}).join('')
+ +'<p class="note" style="margin:4px 0 12px">문제를 누르면 해설이 펼쳐져요.</p><button class="ghost" id="rh">처음 화면으로</button></section>';
+ app.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>review(b.dataset.w==='1'));
+ document.getElementById('rh').onclick=home;window.scrollTo(0,0);
+}
 let nf='전체';
 function noteList(){return Object.entries(S.miss).map(([id,m])=>Object.assign({id},m)).filter(m=>nf==='전체'||m.lv===nf).sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last))}
 function analyze(L){const ch={},gr={},wd={};
@@ -312,7 +327,7 @@ function notebook(){
  document.getElementById('nh').onclick=home;window.scrollTo(0,0);
 }
 furiEl.checked=S.furi;
-furiEl.onchange=()=>{S.furi=furiEl.checked;save();if(app.querySelector('.nb')){notebook();return}const qe=app.querySelector('.q');if(!qe||!Q.length)return;const q=Q[order[pos]];
+furiEl.onchange=()=>{S.furi=furiEl.checked;save();if(app.querySelector('.nb')){if(app.querySelector('#rh'))review(!!app.querySelector('.flt button[data-w="1"][aria-pressed=true]'));else notebook();return}const qe=app.querySelector('.q');if(!qe||!Q.length)return;const q=Q[order[pos]];
  qe.innerHTML=jp(q.q);app.querySelectorAll('.op span').forEach((s,i)=>s.innerHTML=jp(q.options[i]));const f=app.querySelector('.ex .f');if(f)f.innerHTML=jp(q.full)};
 
 home();
