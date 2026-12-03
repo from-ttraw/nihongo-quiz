@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>때때로 일본어</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192-v3.png">
+<link rel="apple-touch-icon" href="icon-180-v3.png">
 <link rel="preload" href="data/N5.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,6 +75,8 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 .err{color:var(--redink);font-size:14px;margin:10px 0 0}
 .upd{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 12px 10px 14px;margin:0 0 14px;font-size:14px}
 .upd button{min-height:36px;padding:0 14px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px}
+.icn{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:14px;line-height:1.6}
+.icn b{font-weight:700}.icn ol{margin:6px 0 10px;padding-left:20px}.icn .r{display:flex;gap:8px}.icn .r button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:14px}
 .note{font-size:12px;color:var(--soft);text-align:center;margin-top:14px}
 @media(prefers-reduced-motion:reduce){.bar i,.sw input,.sw input::after{transition:none}}
 </style>
@@ -86,12 +88,12 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 <div><h1>때때로 일본어</h1><p class="sub">매일 퀴즈 · 틀린 문제는 다시</p></div>
 <label class="sw" for="furi">후리가나<input type="checkbox" id="furi" role="switch"></label>
 </header>
-<div id="upd"></div>
+<div id="upd"></div><div id="icn"></div>
 <main id="app"><section class="card"><p class="empty">불러오는 중…</p></section></main>
 </div>
 <script>
 {
-const LV=['N5','N4','N3','N2','N1'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.04c';
+const LV=['N5','N4','N3','N2','N1'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.04d',ICON_VER=3;
 const K='nq2';
 let S={level:'N5',furi:false,count:15,log:[],seen:{},wrong:{}};
 try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)S=Object.assign(S,v)}catch(e){}
@@ -182,6 +184,16 @@ function end(){
 furiEl.checked=S.furi;
 furiEl.onchange=()=>{S.furi=furiEl.checked;save();const qe=app.querySelector('.q');if(!qe||!Q.length)return;const q=Q[order[pos]];
  qe.innerHTML=jp(q.q);app.querySelectorAll('.op span').forEach((s,i)=>s.innerHTML=jp(q.options[i]));const f=app.querySelector('.ex .f');if(f)f.innerHTML=jp(q.full)};
+
+const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function iconNotice(){
+ if(!standalone||(S.iconVer||0)>=ICON_VER)return;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const el=document.getElementById('icn');
+ el.innerHTML='<div class="icn"><b>앱 아이콘이 새로 바뀌었어요</b><br>'+(ios?'아이폰은 홈 화면 아이콘이 저절로 바뀌지 않아요. 새 아이콘으로 바꾸려면:<ol><li>홈 화면의 이 앱 아이콘을 길게 눌러 \'앱 제거\' → \'홈 화면에서 제거\'</li><li>Safari로 from-ttraw.github.io/nihongo-quiz 열기</li><li>공유 버튼 → \'홈 화면에 추가\'</li></ol>단, 아이폰은 홈 화면 앱을 지우면 이 앱의 풀이 기록도 함께 지워져요. 기록이 중요하면 지금 아이콘을 그대로 써도 괜찮아요.':'안드로이드 크롬은 보통 며칠 안에 홈 화면 아이콘을 자동으로 바꿔 줘요. 바로 바꾸고 싶으면 아이콘을 지우고 크롬에서 다시 \'홈 화면에 추가\'를 눌러 주세요.')+'<div class="r"><button id="icnok">확인했어요</button></div></div>';
+ document.getElementById('icnok').onclick=()=>{S.iconVer=ICON_VER;save();el.innerHTML=''};
+}
+iconNotice();
 home();
 load(S.level).then(()=>{if(!Q.length)home()}).catch(()=>{const e=document.getElementById('err');if(e)e.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'});
 const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));

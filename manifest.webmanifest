@@ -1,2 +1,2 @@
-{"name":"때때로 일본어","short_name":"때때로 일본어","start_url":"./","scope":"./","display":"standalone","background_color":"#f7f5ef","theme_color":"#f7f5ef","lang":"ko",
-"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{"id":"./","name":"때때로 일본어","short_name":"때때로 일본어","start_url":"./","scope":"./","display":"standalone","background_color":"#f7f5ef","theme_color":"#f7f5ef","lang":"ko",
+"icons":[{"src":"icon-192-v3.png","sizes":"192x192","type":"image/png"},{"src":"icon-512-v3.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
