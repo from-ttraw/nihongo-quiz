@@ -38,7 +38,9 @@ h1{font-size:22px;line-height:1.2;margin:0;font-weight:700}
 .sw input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
 .lbl{font-size:13px;color:var(--soft);margin:0 0 8px}
-.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:20px}.lv.kn{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}.lv.kn .chip{font:700 16px "Noto Sans KR",sans-serif}
+.q.mid{font-size:36px;line-height:1.3;margin:4px 0 6px}.op.ob span{font-size:26px}
+.q.big{font-size:56px;line-height:1.3;margin:4px 0 6px;font-weight:500}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .chip{min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;font:700 17px "Zen Kaku Gothic New",sans-serif}
 .chip[aria-pressed=true]{border-color:var(--red);background:var(--redbg);color:var(--redink)}
@@ -75,8 +77,6 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 .err{color:var(--redink);font-size:14px;margin:10px 0 0}
 .upd{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 12px 10px 14px;margin:0 0 14px;font-size:14px}
 .upd button{min-height:36px;padding:0 14px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px}
-.icn{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:14px;line-height:1.6}
-.icn b{font-weight:700}.icn ol{margin:6px 0 10px;padding-left:20px}.icn .r{display:flex;gap:8px}.icn .r button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:14px}
 .note{font-size:12px;color:var(--soft);text-align:center;margin-top:14px}
 @media(prefers-reduced-motion:reduce){.bar i,.sw input,.sw input::after{transition:none}}
 </style>
@@ -88,12 +88,39 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 <div><h1>때때로 일본어</h1><p class="sub">매일 퀴즈 · 틀린 문제는 다시</p></div>
 <label class="sw" for="furi">후리가나<input type="checkbox" id="furi" role="switch"></label>
 </header>
-<div id="upd"></div><div id="icn"></div>
+<div id="upd"></div>
 <main id="app"><section class="card"><p class="empty">불러오는 중…</p></section></main>
 </div>
 <script>
 {
-const LV=['N5','N4','N3','N2','N1'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.04d',ICON_VER=3;
+const KN=['히라가나','가타카나'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.04e';
+const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
+const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
+k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
+const WORDS={h:'ねこ 네코 neko 고양이|いぬ 이누 inu 개|さかな 사카나 sakana 생선|やま 야마 yama 산|かわ 카와 kawa 강|そら 소라 sora 하늘|はな 하나 hana 꽃|あめ 아메 ame 비|くるま 쿠루마 kuruma 자동차|でんしゃ 덴샤 densha 전철|がっこう 각코- gakkou 학교|せんせい 센세- sensei 선생님|ともだち 토모다치 tomodachi 친구|みず 미즈 mizu 물|ごはん 고항 gohan 밥|りんご 링고 ringo 사과|たまご 타마고 tamago 달걀|きっぷ 킵푸 kippu 표|しゃしん 샤신 shashin 사진|おちゃ 오차 ocha 차(마시는 차)|ひこうき 히코-키 hikouki 비행기|えき 에키 eki 역|みせ 미세 mise 가게|ほん 홍 hon 책|つくえ 츠쿠에 tsukue 책상|いす 이스 isu 의자|かさ 카사 kasa 우산|くつ 쿠츠 kutsu 신발|ぎゅうにゅう 규-뉴- gyuunyuu 우유|びょういん 뵤-잉 byouin 병원|おかね 오카네 okane 돈|てがみ 테가미 tegami 편지',
+k:'コーヒー 코-히- koohii 커피|テレビ 테레비 terebi 텔레비전|パン 팡 pan 빵|カメラ 카메라 kamera 카메라|タクシー 타쿠시- takushii 택시|ホテル 호테루 hoteru 호텔|ケーキ 케-키 keeki 케이크|ジュース 쥬-스 juusu 주스|バス 바스 basu 버스|トイレ 토이레 toire 화장실|レストラン 레스토랑 resutoran 레스토랑|スマホ 스마호 sumaho 스마트폰|ゲーム 게-무 geemu 게임|ギター 기타- gitaa 기타|ドラム 도라무 doramu 드럼|ピアノ 피아노 piano 피아노|メニュー 메뉴- menyuu 메뉴|コンビニ 콤비니 konbini 편의점|ラーメン 라-멘 raamen 라멘|ビール 비-루 biiru 맥주|シャツ 샤츠 shatsu 셔츠|ノート 노-토 nooto 노트|チーズ 치-즈 chiizu 치즈|ソファ 소파 sofa 소파|エレベーター 에레베-타- erebeetaa 엘리베이터|カレー 카레- karee 카레|サラダ 사라다 sarada 샐러드|アイス 아이스 aisu 아이스크림|ナイフ 나이후 naifu 나이프|ペン 펜 pen 펜'};
+function kanaBank(kind){
+ const T=KANA_T.split('|').map(x=>{const[h,k,r,ko]=x.split(' ');return{c:kind==='h'?h:k,r,ko}});
+ const by={};T.forEach(t=>by[t.c]=t);
+ const lab=t=>t.ko+' ('+t.r+')';
+ const conf=c=>{const out=[];CONF[kind].forEach(g=>{const parts=g.length>3&&/ゃ|ゅ|ょ/.test(g)?g.match(/..|./g):[...g];if(parts.includes(c))parts.forEach(p=>{if(p!==c&&by[p]&&!out.includes(p))out.push(p)})});return out};
+ const row=t=>T.filter(u=>u!==t&&u.c.length===t.c.length&&(u.r[0]===t.r[0]||u.r.slice(-1)===t.r.slice(-1)));
+ const pick3=t=>{let c=conf(t.c).map(x=>by[x]);const rest=row(t).sort(()=>Math.random()-.5);for(const u of rest){if(c.length>=3)break;if(!c.includes(u))c.push(u)}
+  const all=T.filter(u=>u!==t).sort(()=>Math.random()-.5);for(const u of all){if(c.length>=3)break;if(!c.includes(u))c.push(u)}return c.slice(0,3)};
+ const name=kind==='h'?'히라가나':'가타카나',qs=[];
+ T.forEach(t=>{
+  const cf=conf(t.c);const tip=cf.length?cf.slice(0,2).join('·')+'와(과) 헷갈리기 쉬워요.':'';
+  const grp=t.c.length>1?'요음(작은 ゃゅょ/ャュョ)':/[がぎぐげござじずぜぞだでどばびぶべぼガギグゲゴザジズゼゾダデドバビブベボ]/.test(t.c)?'탁음(゛)':/[ぱぴぷぺぽパピプペポ]/.test(t.c)?'반탁음(゜)':'기본 50음';
+  const d=pick3(t);
+  qs.push({id:kind+'-r-'+t.c,big:1,q:t.c,sub:'읽는 법은?',options:[lab(t)].concat(d.map(lab)),answer:0,hint:grp,full:t.c,ko:lab(t),note:(t.c==='を'||t.c==='ヲ'?'발음은 お와 같지만 조사 \'~을/를\'에만 써요. ':'')+tip});
+  qs.push({id:kind+'-k-'+t.c,mid:1,ob:1,q:lab(t),sub:'어떤 '+name+'인가요?',options:[t.c].concat(pick3(t).map(u=>u.c)),answer:0,hint:grp,full:t.c,ko:lab(t),note:tip});
+ });
+ const W=WORDS[kind].split('|').map(x=>{const[w,ko,r,m]=x.split(' ');return{w,ko,r,m}});
+ W.forEach((x,i)=>{const others=W.filter(y=>y!==x).sort((a,b)=>Math.abs(a.w.length-x.w.length)-Math.abs(b.w.length-x.w.length)+(Math.random()-.5)).slice(0,3);
+  qs.push({id:kind+'-w-'+x.w,big:1,q:x.w,sub:'어떻게 읽을까요?',options:[x.ko+' ('+x.r+')'].concat(others.map(o=>o.ko+' ('+o.r+')')),answer:0,hint:'뜻: '+x.m,full:x.w+' — '+x.ko+' ('+x.r+')',ko:'뜻: '+x.m,note:(/ー/.test(x.w)?'ー는 앞 소리를 길게 늘이는 장음 표시예요. ':'')+(/っ|ッ/.test(x.w)?'작은 っ/ッ는 다음 자음을 한 번 더(촉음) 읽어요.':'')})});
+ return {level:name,updated:'',kana:1,chars:T.length,words:W.length,questions:qs};
+}
+
 const K='nq2';
 let S={level:'N5',furi:false,count:15,log:[],seen:{},wrong:{}};
 try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)S=Object.assign(S,v)}catch(e){}
@@ -107,6 +134,7 @@ const jp=s=>esc(s).replace(RE,(m,a,b)=>S.furi?'<ruby>'+a+'<rt>'+b+'</rt></ruby>'
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function load(lv){
  if(banks[lv])return Promise.resolve(banks[lv]);
+ if(KN.includes(lv)){banks[lv]=kanaBank(lv==='히라가나'?'h':'k');return Promise.resolve(banks[lv])}
  if(loading[lv])return loading[lv];
  return loading[lv]=fetch('data/'+lv+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{banks[lv]=d;delete loading[lv];return d}).catch(e=>{delete loading[lv];throw e});
 }
@@ -123,9 +151,9 @@ function home(){
  const b=banks[S.level],wcount=b?b.questions.filter(q=>S.wrong[q.id]).length:0;
  const total=b?b.questions.length:0,un=b?b.questions.filter(q=>!S.seen[q.id]).length:0,nw=b?b.questions.filter(q=>q.added===b.updated).length:0;
  const hist=(S.log||[]).slice(-8).reverse();
- app.innerHTML='<section class="card"><p class="lbl">급수</p><div class="lv">'+LV.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div>'
+ app.innerHTML='<section class="card"><p class="lbl">단계</p><div class="lv kn">'+KN.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div><div class="lv">'+JL.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div>'
  +'<p class="lbl">문제 수</p><div class="row">'+[10,15,20].map(n=>'<button class="seg" data-n="'+n+'" aria-pressed="'+(n===S.count)+'">'+n+'문제</button>').join('')+'</div>'
- +'<div class="info"><span><b>새 문제는 '+UPDATE+'에 자동으로 추가돼요.</b><br>'+(b?esc(S.level)+' 문제 '+total+'개 · 안 푼 문제 '+un+'개 · 최근 추가 '+nw+'개 ('+esc(b.updated)+')':'문제를 불러오는 중…')+'</span></div>'
+ +(b&&b.kana?'<div class="info"><span><b>'+esc(S.level)+' '+b.chars+'자(기본·탁음·요음) + 단어 '+b.words+'개</b><br>글자 → 읽기, 읽기 → 글자, 단어 읽기 문제가 섞여 나와요 · 안 푼 문제 '+un+'개</span></div>':'<div class="info"><span><b>새 문제는 '+UPDATE+'에 자동으로 추가돼요.</b><br>'+(b?esc(S.level)+' 문제 '+total+'개 · 안 푼 문제 '+un+'개 · 최근 추가 '+nw+'개 ('+esc(b.updated)+')':'문제를 불러오는 중…')+'</span></div>')
  +'<button class="go" id="start">'+(un?'새 문제 풀기':'문제 풀기')+'</button>'
  +(wcount?'<div style="height:10px"></div><button class="ghost" id="rev">틀렸던 문제 복습 ('+wcount+')</button>':'')
  +'<p class="err" id="err" role="alert"></p></section>'
@@ -148,9 +176,9 @@ async function start(m){
 function show(){
  const q=Q[order[pos]];
  app.innerHTML='<section class="card"><div class="top"><span>'+esc(S.level)+' · '+(round===1?(mode==='rev'?'복습':'1회차'):'틀린 문제 다시 · '+round+'회차')+'</span><span>'+(pos+1)+' / '+order.length+'</span></div><div class="bar"><i style="transform:scaleX('+(pos/order.length)+')"></i></div>'
- +'<p class="q jp">'+jp(q.q)+'</p>'+(q.sub?'<p class="qs">'+esc(q.sub)+'</p>':'')
+ +'<p class="q jp'+(q.big?' big':q.mid?' mid':'')+'">'+jp(q.q)+'</p>'+(q.sub?'<p class="qs">'+esc(q.sub)+'</p>':'')
  +'<div class="hintrow"><button class="hb" id="hb">힌트</button><span class="ht" id="ht"></span></div><div id="ops">'
- +q.options.map((o,i)=>'<button class="op jp" data-i="'+i+'"><b>'+'ABCD'[i]+'</b><span>'+jp(o)+'</span></button>').join('')+'</div><div id="fb"></div></section>'
+ +q.options.map((o,i)=>'<button class="op jp'+(q.ob?' ob':'')+'" data-i="'+i+'"><b>'+'ABCD'[i]+'</b><span>'+jp(o)+'</span></button>').join('')+'</div><div id="fb"></div></section>'
  +'<p class="note"><button class="hb" id="quit">처음 화면으로</button></p>';
  document.getElementById('hb').onclick=()=>{document.getElementById('ht').textContent=q.hint||''};
  document.getElementById('quit').onclick=home;
@@ -185,24 +213,15 @@ furiEl.checked=S.furi;
 furiEl.onchange=()=>{S.furi=furiEl.checked;save();const qe=app.querySelector('.q');if(!qe||!Q.length)return;const q=Q[order[pos]];
  qe.innerHTML=jp(q.q);app.querySelectorAll('.op span').forEach((s,i)=>s.innerHTML=jp(q.options[i]));const f=app.querySelector('.ex .f');if(f)f.innerHTML=jp(q.full)};
 
-const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-function iconNotice(){
- if(!standalone||(S.iconVer||0)>=ICON_VER)return;
- const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- const el=document.getElementById('icn');
- el.innerHTML='<div class="icn"><b>앱 아이콘이 새로 바뀌었어요</b><br>'+(ios?'아이폰은 홈 화면 아이콘이 저절로 바뀌지 않아요. 새 아이콘으로 바꾸려면:<ol><li>홈 화면의 이 앱 아이콘을 길게 눌러 \'앱 제거\' → \'홈 화면에서 제거\'</li><li>Safari로 from-ttraw.github.io/nihongo-quiz 열기</li><li>공유 버튼 → \'홈 화면에 추가\'</li></ol>단, 아이폰은 홈 화면 앱을 지우면 이 앱의 풀이 기록도 함께 지워져요. 기록이 중요하면 지금 아이콘을 그대로 써도 괜찮아요.':'안드로이드 크롬은 보통 며칠 안에 홈 화면 아이콘을 자동으로 바꿔 줘요. 바로 바꾸고 싶으면 아이콘을 지우고 크롬에서 다시 \'홈 화면에 추가\'를 눌러 주세요.')+'<div class="r"><button id="icnok">확인했어요</button></div></div>';
- document.getElementById('icnok').onclick=()=>{S.iconVer=ICON_VER;save();el.innerHTML=''};
-}
-iconNotice();
 home();
 load(S.level).then(()=>{if(!Q.length)home()}).catch(()=>{const e=document.getElementById('err');if(e)e.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'});
 const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));
-idle(()=>LV.forEach(l=>load(l).catch(()=>{})));
+idle(()=>JL.forEach(l=>load(l).catch(()=>{})));
 let reg=null,reloading=false;
 const hadCtrl=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
 const inQuiz=()=>!!app.querySelector('.op');
 function showUpd(){document.getElementById('upd').innerHTML='<div class="upd"><span>새 버전이 있어요</span><button id="updb">지금 업데이트</button></div>';document.getElementById('updb').onclick=()=>{reloading=true;location.reload()}}
-async function refreshData(){for(const k in banks)delete banks[k];try{await load(S.level)}catch(e){}if(!inQuiz()&&!Q.length)home();LV.forEach(l=>load(l).catch(()=>{}))}
+async function refreshData(){for(const k in banks)delete banks[k];try{await load(S.level)}catch(e){}if(!inQuiz()&&!Q.length)home();JL.forEach(l=>load(l).catch(()=>{}))}
 async function checkUpdate(){const m=document.getElementById('chkmsg');if(m)m.textContent='확인 중…';
  try{if(reg)await reg.update()}catch(e){}
  await refreshData();
