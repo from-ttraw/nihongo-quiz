@@ -105,7 +105,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['히라가나','가타카나','한자'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.05g';
+const KN=['히라가나','가타카나','한자'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.05h';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
@@ -161,8 +161,10 @@ const applySet=()=>{const c=SETS[S.set]||SETS.mc15;S.count=c.n;S.qt=c.t};applySe
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const banks={},loading={};
 let Q=[],order=[],pos=0,round=1,wrong=[],first=0,mode='new';
+new MutationObserver(()=>{document.querySelectorAll('.jp:not([lang])').forEach(e=>e.setAttribute('lang','ja'))}).observe(document.getElementById('app'),{childList:true,subtree:true});
 const app=document.getElementById('app'),furiEl=document.getElementById('furi');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kt=s=>esc(s).replace(/[\u3040-\u30ff\u3400-\u9fff\u3005\uff5e]+/g,m=>'<span class="jp" lang="ja">'+m+'</span>');
 const RE=/\{([^|{}]+)\|([^{}]+)\}/g;
 const jp=s=>esc(s).replace(RE,(m,a,b)=>S.furi?'<ruby>'+a+'<rt>'+b+'</rt></ruby>':a).replace(/」 /g,'」<br>');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -225,13 +227,13 @@ async function start(m){
 function show(){
  const q=Q[order[pos]];
  app.innerHTML='<section class="card"><div class="top"><span>'+esc(q.lv||KEY())+' · '+(round===1?(mode==='note'?'오답 노트':'1회차'):'틀린 문제 다시 · '+round+'회차')+'</span><span>'+(pos+1)+' / '+order.length+'</span></div><div class="bar"><i style="transform:scaleX('+(pos/order.length)+')"></i></div>'
- +'<p class="q jp'+(q.big?' big':q.mid?' mid':'')+'">'+jp(q.q)+'</p>'+(q.sub?'<p class="qs">'+esc(q.sub)+'</p>':'')
+ +'<p class="q jp'+(q.big?' big':q.mid?' mid':'')+'">'+jp(q.q)+'</p>'+(q.sub?'<p class="qs">'+kt(q.sub)+'</p>':'')
  +'<div class="hintrow"><button class="hb" id="hb">힌트</button><span class="ht" id="ht"></span></div>'
  +(q.t==='sa'?'<form class="ans" id="af" autocomplete="off"><input id="ai" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="'+esc(q.ph||'히라가나나 한자로 입력')+'" aria-label="답 입력"><button type="submit">확인</button></form><p class="err" id="aerr" role="alert" style="margin:0 0 8px"></p>'
  :'<div id="ops">'+q.options.map((o,i)=>'<button class="op jp'+(q.ob?' ob':'')+'" data-i="'+i+'"><b>'+'ABCD'[i]+'</b><span>'+jp(o)+'</span></button>').join('')+'</div>')
  +'<div id="fb"></div></section>'
  +'<p class="note"><button class="hb" id="quit">처음 화면으로</button></p>';
- document.getElementById('hb').onclick=()=>{document.getElementById('ht').textContent=q.hint||''};
+ document.getElementById('hb').onclick=()=>{document.getElementById('ht').innerHTML=kt(q.hint||'')};
  document.getElementById('quit').onclick=home;
  if(q.t==='sa'){const ai=document.getElementById('ai');ai.oninput=()=>{document.getElementById('aerr').textContent=''};
   document.getElementById('af').onsubmit=e=>{e.preventDefault();if(ai.dataset.done)return;if(!norm(ai.value)){document.getElementById('aerr').textContent='답을 입력해 주세요';return}answer(isRight(q,ai.value),ai.value)};
@@ -260,7 +262,7 @@ function answer(ok,typed){
  app.querySelector('.bar i').style.transform='scaleX('+((pos+1)/order.length)+')';
  const fb=document.getElementById('fb');
  const corr=q.t==='sa'&&!ok?'<p class="mine">정답: <span class="jp" style="color:var(--ink);font-size:17px">'+jp(q.options[q.answer])+'</span></p><button class="ovr" id="ovr">맞게 쓴 거예요</button>':'';
- fb.innerHTML='<p class="verdict" style="color:'+(ok?'var(--ok)':'var(--redink)')+'">'+(ok?'정답이에요':'아쉬워요')+'</p>'+corr+'<div class="ex"><p class="f jp">'+jp(q.full)+'</p><p class="k">'+esc(q.ko)+'</p>'+(q.note?'<p class="n">'+esc(q.note)+'</p>':'')+'</div><button class="ghost" id="nx">'+(pos+1<order.length?'다음 문제':'결과 보기')+'</button>';
+ fb.innerHTML='<p class="verdict" style="color:'+(ok?'var(--ok)':'var(--redink)')+'">'+(ok?'정답이에요':'아쉬워요')+'</p>'+corr+'<div class="ex"><p class="f jp">'+jp(q.full)+'</p><p class="k">'+kt(q.ko)+'</p>'+(q.note?'<p class="n">'+kt(q.note)+'</p>':'')+'</div><button class="ghost" id="nx">'+(pos+1<order.length?'다음 문제':'결과 보기')+'</button>';
  const nx=document.getElementById('nx');nx.onclick=()=>{pos++;pos<order.length?show():end()};
  const ov=document.getElementById('ovr');if(ov)ov.onclick=()=>{wrong=wrong.filter(x=>x!==order[pos]);if(round===1&&undo&&undo.id===q.id){first++;const st=S.st[undo.lv];if(st)st.w--;if(undo.prev)S.miss[q.id]=undo.prev;else delete S.miss[q.id];const m=S.miss[q.id];if(m){m.s=(m.s||0)+1;if(m.s>=2)delete S.miss[q.id]}save()}
   const ai=document.getElementById('ai');ai.classList.remove('ng');ai.classList.add('ok');const v=fb.querySelector('.verdict');v.textContent='정답으로 처리했어요';v.style.color='var(--ok)';ov.remove()};
@@ -305,7 +307,7 @@ function notebook(){
  +(L.length?'<button class="go" id="np">오답 노트 문제 풀기 ('+Math.min(L.length,S.count)+')</button><p class="note" style="margin-top:8px">두 번 연속 맞히면 오답 노트에서 빠져요.</p>':'<p class="empty">틀린 문제가 없어요. 문제를 풀면 여기에 모여요.</p>')
  +(A.ch.length?'<h2>자주 틀리는 단어</h2><div class="chips">'+A.ch.map(([c,n])=>'<span class="kc"><b>'+esc(c)+'</b><span>×'+n+'</span></span>').join('')+'</div>':'')
  +(A.gr.length?'<h2>자주 틀리는 문법</h2><div class="chips">'+A.gr.map(([g,n])=>'<span class="gc jp">'+esc(g)+'<span>×'+n+'</span></span>').join('')+'</div>':'')
- +(L.length?'<h2>틀린 문제 ('+L.length+')</h2>'+L.slice(0,40).map(m=>{const q=m.q;return '<details class="mi"><summary><div class="h"><span>'+esc(m.lv)+' · '+esc(m.last)+'</span><b>'+m.n+'번 틀림</b></div><div class="qq jp">'+jp(q.q)+'</div><div class="aa">정답: <span class="jp">'+jp(q.options[q.answer])+'</span></div></summary><div class="ex"><p class="f jp">'+jp(q.full)+'</p><p class="k">'+esc(q.ko)+'</p>'+(q.note?'<p class="n">'+esc(q.note)+'</p>':'')+'</div></details>'}).join(''):'')
+ +(L.length?'<h2>틀린 문제 ('+L.length+')</h2>'+L.slice(0,40).map(m=>{const q=m.q;return '<details class="mi"><summary><div class="h"><span>'+esc(m.lv)+' · '+esc(m.last)+'</span><b>'+m.n+'번 틀림</b></div><div class="qq jp">'+jp(q.q)+'</div><div class="aa">정답: <span class="jp">'+jp(q.options[q.answer])+'</span></div></summary><div class="ex"><p class="f jp">'+jp(q.full)+'</p><p class="k">'+kt(q.ko)+'</p>'+(q.note?'<p class="n">'+kt(q.note)+'</p>':'')+'</div></details>'}).join(''):'')
  +'<div style="height:14px"></div><button class="ghost" id="nh">처음 화면으로</button></section>';
  app.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{nf=b.dataset.f;notebook()});
  const np=document.getElementById('np');if(np)np.onclick=()=>start('note');
