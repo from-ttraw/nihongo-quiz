@@ -77,6 +77,8 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 .err{color:var(--redink);font-size:14px;margin:10px 0 0}
 .upd{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 12px 10px 14px;margin:0 0 14px;font-size:14px}
 .upd button{min-height:36px;padding:0 14px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px}
+.ans{display:flex;gap:8px;margin:0 0 6px}.ans input{flex:1;min-height:52px;font:18px "Zen Kaku Gothic New","Noto Sans KR",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:14px;padding:0 14px}.ans input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}.ans input.ok{border-color:var(--okln);background:var(--okbg);color:var(--ok)}.ans input.ng{border-color:var(--red);background:var(--redbg);color:var(--redink)}.ans button{flex:none;min-height:52px;padding:0 18px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700}
+.mine{font-size:14px;color:var(--soft);margin:0 0 8px}.ovr{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:transparent;font-size:13px;margin:0 0 12px}
 .note{font-size:12px;color:var(--soft);text-align:center;margin-top:14px}
 @media(prefers-reduced-motion:reduce){.bar i,.sw input,.sw input::after{transition:none}}
 </style>
@@ -93,7 +95,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['히라가나','가타카나'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.04e';
+const KN=['히라가나','가타카나'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.04f';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
@@ -112,17 +114,17 @@ function kanaBank(kind){
   const cf=conf(t.c);const tip=cf.length?cf.slice(0,2).join('·')+'와(과) 헷갈리기 쉬워요.':'';
   const grp=t.c.length>1?'요음(작은 ゃゅょ/ャュョ)':/[がぎぐげござじずぜぞだでどばびぶべぼガギグゲゴザジズゼゾダデドバビブベボ]/.test(t.c)?'탁음(゛)':/[ぱぴぷぺぽパピプペポ]/.test(t.c)?'반탁음(゜)':'기본 50음';
   const d=pick3(t);
-  qs.push({id:kind+'-r-'+t.c,big:1,q:t.c,sub:'읽는 법은?',options:[lab(t)].concat(d.map(lab)),answer:0,hint:grp,full:t.c,ko:lab(t),note:(t.c==='を'||t.c==='ヲ'?'발음은 お와 같지만 조사 \'~을/를\'에만 써요. ':'')+tip});
-  qs.push({id:kind+'-k-'+t.c,mid:1,ob:1,q:lab(t),sub:'어떤 '+name+'인가요?',options:[t.c].concat(pick3(t).map(u=>u.c)),answer:0,hint:grp,full:t.c,ko:lab(t),note:tip});
+  qs.push({id:kind+'-r-'+t.c,big:1,acc:[t.ko,t.r].concat(t.c==='ん'||t.c==='ン'?['ㅇ','ㄴ','nn']:t.c==='を'||t.c==='ヲ'?['o']:[]),ph:'로마자나 한글로 입력 (예: ka 또는 카)',q:t.c,sub:'읽는 법은?',options:[lab(t)].concat(d.map(lab)),answer:0,hint:grp,full:t.c,ko:lab(t),note:(t.c==='を'||t.c==='ヲ'?'발음은 お와 같지만 조사 \'~을/를\'에만 써요. ':'')+tip});
+  qs.push({id:kind+'-k-'+t.c,mid:1,ob:1,acc:[t.c],strict:1,ph:name+'로 입력',q:lab(t),sub:'어떤 '+name+'인가요?',options:[t.c].concat(pick3(t).map(u=>u.c)),answer:0,hint:grp,full:t.c,ko:lab(t),note:tip});
  });
  const W=WORDS[kind].split('|').map(x=>{const[w,ko,r,m]=x.split(' ');return{w,ko,r,m}});
  W.forEach((x,i)=>{const others=W.filter(y=>y!==x).sort((a,b)=>Math.abs(a.w.length-x.w.length)-Math.abs(b.w.length-x.w.length)+(Math.random()-.5)).slice(0,3);
-  qs.push({id:kind+'-w-'+x.w,big:1,q:x.w,sub:'어떻게 읽을까요?',options:[x.ko+' ('+x.r+')'].concat(others.map(o=>o.ko+' ('+o.r+')')),answer:0,hint:'뜻: '+x.m,full:x.w+' — '+x.ko+' ('+x.r+')',ko:'뜻: '+x.m,note:(/ー/.test(x.w)?'ー는 앞 소리를 길게 늘이는 장음 표시예요. ':'')+(/っ|ッ/.test(x.w)?'작은 っ/ッ는 다음 자음을 한 번 더(촉음) 읽어요.':'')})});
+  qs.push({id:kind+'-w-'+x.w,big:1,acc:[x.ko,x.ko.replace(/-/g,''),x.r,x.r.replace(/([aiueo])\1/g,'$1').replace(/ou/g,'o')],ph:'로마자나 한글로 입력 (예: neko 또는 네코)',q:x.w,sub:'어떻게 읽을까요?',options:[x.ko+' ('+x.r+')'].concat(others.map(o=>o.ko+' ('+o.r+')')),answer:0,hint:'뜻: '+x.m,full:x.w+' — '+x.ko+' ('+x.r+')',ko:'뜻: '+x.m,note:(/ー/.test(x.w)?'ー는 앞 소리를 길게 늘이는 장음 표시예요. ':'')+(/っ|ッ/.test(x.w)?'작은 っ/ッ는 다음 자음을 한 번 더(촉음) 읽어요.':'')})});
  return {level:name,updated:'',kana:1,chars:T.length,words:W.length,questions:qs};
 }
 
 const K='nq2';
-let S={level:'N5',furi:false,count:15,log:[],seen:{},wrong:{}};
+let S={level:'N5',furi:false,count:15,qt:'mc',log:[],seen:{},wrong:{}};
 try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const banks={},loading={};
@@ -140,6 +142,15 @@ function load(lv){
 }
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function prep(q){const idx=shuffle([0,1,2,3]);return Object.assign({},q,{options:idx.map(i=>q.options[i]),answer:idx.indexOf(q.answer)})}
+const toHira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s。、.,!！?？「」・〜~]/g,'');
+function accepted(q){if(q.acc)return q.acc;const a=q.options[q.answer];return [a.replace(RE,'$1'),a.replace(RE,'$2')]}
+function canSA(q){if(q.acc)return true;const a=q.options[q.answer].replace(RE,'$1');return !/[\uac00-\ud7a3]/.test(a)&&norm(a).length<=12&&!/[：:]/.test(q.q.replace(/（　）/,''))}
+function isRight(q,v){const n=norm(v);if(!n)return false;return accepted(q).some(a=>{const m=norm(a);return n===m||(!q.strict&&toHira(n)===toHira(m))})}
+function assignTypes(){const el=Q.map((q,i)=>canSA(q)?i:-1).filter(i=>i>=0);
+ Q.forEach(q=>q.t='mc');
+ if(S.qt==='sa')el.forEach(i=>Q[i].t='sa');
+ else if(S.qt==='mix'){const n=Math.min(el.length,Math.round(Q.length*0.3));shuffle(el).slice(0,n).forEach(i=>Q[i].t='sa')}}
 function pickSet(bank,n){
  const seen=S.seen||{},qs=bank.questions;
  const unseen=shuffle(qs.filter(q=>!seen[q.id])).sort((a,b)=>(b.added||'').localeCompare(a.added||''));
@@ -152,15 +163,17 @@ function home(){
  const total=b?b.questions.length:0,un=b?b.questions.filter(q=>!S.seen[q.id]).length:0,nw=b?b.questions.filter(q=>q.added===b.updated).length:0;
  const hist=(S.log||[]).slice(-8).reverse();
  app.innerHTML='<section class="card"><p class="lbl">단계</p><div class="lv kn">'+KN.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div><div class="lv">'+JL.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div>'
+ +'<p class="lbl">문제 형식</p><div class="row">'+[['mc','객관식'],['mix','혼합'],['sa','주관식']].map(([k,t])=>'<button class="seg qt" data-t="'+k+'" aria-pressed="'+(k===S.qt)+'">'+t+'</button>').join('')+'</div>'
  +'<p class="lbl">문제 수</p><div class="row">'+[10,15,20].map(n=>'<button class="seg" data-n="'+n+'" aria-pressed="'+(n===S.count)+'">'+n+'문제</button>').join('')+'</div>'
- +(b&&b.kana?'<div class="info"><span><b>'+esc(S.level)+' '+b.chars+'자(기본·탁음·요음) + 단어 '+b.words+'개</b><br>글자 → 읽기, 읽기 → 글자, 단어 읽기 문제가 섞여 나와요 · 안 푼 문제 '+un+'개</span></div>':'<div class="info"><span><b>새 문제는 '+UPDATE+'에 자동으로 추가돼요.</b><br>'+(b?esc(S.level)+' 문제 '+total+'개 · 안 푼 문제 '+un+'개 · 최근 추가 '+nw+'개 ('+esc(b.updated)+')':'문제를 불러오는 중…')+'</span></div>')
+ +(KN.includes(S.level)?'<div class="info"><span>글자 → 읽기, 읽기 → 글자, 단어 읽기 문제가 섞여 나와요.</span></div>':'<div class="info"><span>새 문제는 '+UPDATE+'에 자동으로 추가돼요.</span></div>')
  +'<button class="go" id="start">'+(un?'새 문제 풀기':'문제 풀기')+'</button>'
  +(wcount?'<div style="height:10px"></div><button class="ghost" id="rev">틀렸던 문제 복습 ('+wcount+')</button>':'')
  +'<p class="err" id="err" role="alert"></p></section>'
  +'<section class="hist"><h2>최근 기록</h2>'+(hist.length?hist.map(h=>'<div class="hi"><span>'+esc(h.date)+' · '+esc(h.level)+(h.mode==='rev'?' 복습':'')+'</span><span>'+esc(h.score)+' / '+esc(h.total)+'</span></div>').join(''):'<p class="empty">아직 기록이 없어요. 첫 퀴즈를 풀어 보세요.</p>')+'</section>'
  +'<p class="note">기록은 이 기기의 브라우저에 저장돼요 · 버전 '+VER+'</p><p class="note"><button class="hb" id="chk">업데이트 확인</button> <span id="chkmsg"></span></p>';
  app.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{S.level=x.dataset.l;save();home();if(!banks[S.level])load(S.level).then(()=>{if(!Q.length)home()}).catch(()=>{})});
- app.querySelectorAll('.seg').forEach(x=>x.onclick=()=>{S.count=+x.dataset.n;save();app.querySelectorAll('.seg').forEach(y=>y.setAttribute('aria-pressed',y===x))});
+ app.querySelectorAll('.seg[data-n]').forEach(x=>x.onclick=()=>{S.count=+x.dataset.n;save();app.querySelectorAll('.seg[data-n]').forEach(y=>y.setAttribute('aria-pressed',y===x))});
+ app.querySelectorAll('.seg.qt').forEach(x=>x.onclick=()=>{S.qt=x.dataset.t;save();app.querySelectorAll('.seg.qt').forEach(y=>y.setAttribute('aria-pressed',y===x))});
  document.getElementById('start').onclick=()=>start('new');
  const rv=document.getElementById('rev');if(rv)rv.onclick=()=>start('rev');
  document.getElementById('chk').onclick=checkUpdate;
@@ -171,30 +184,42 @@ async function start(m){
  mode=m;
  const src=m==='rev'?shuffle(b.questions.filter(q=>S.wrong[q.id])).slice(0,S.count):pickSet(b,S.count);
  if(!src.length){if(err)err.textContent='풀 문제가 없어요.';return}
- Q=src.map(prep);order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();
+ Q=src.map(prep);assignTypes();order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();
 }
 function show(){
  const q=Q[order[pos]];
  app.innerHTML='<section class="card"><div class="top"><span>'+esc(S.level)+' · '+(round===1?(mode==='rev'?'복습':'1회차'):'틀린 문제 다시 · '+round+'회차')+'</span><span>'+(pos+1)+' / '+order.length+'</span></div><div class="bar"><i style="transform:scaleX('+(pos/order.length)+')"></i></div>'
  +'<p class="q jp'+(q.big?' big':q.mid?' mid':'')+'">'+jp(q.q)+'</p>'+(q.sub?'<p class="qs">'+esc(q.sub)+'</p>':'')
- +'<div class="hintrow"><button class="hb" id="hb">힌트</button><span class="ht" id="ht"></span></div><div id="ops">'
- +q.options.map((o,i)=>'<button class="op jp'+(q.ob?' ob':'')+'" data-i="'+i+'"><b>'+'ABCD'[i]+'</b><span>'+jp(o)+'</span></button>').join('')+'</div><div id="fb"></div></section>'
+ +'<div class="hintrow"><button class="hb" id="hb">힌트</button><span class="ht" id="ht"></span></div>'
+ +(q.t==='sa'?'<form class="ans" id="af" autocomplete="off"><input id="ai" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="'+esc(q.ph||'히라가나나 한자로 입력')+'" aria-label="답 입력"><button type="submit">확인</button></form><p class="err" id="aerr" role="alert" style="margin:0 0 8px"></p>'
+ :'<div id="ops">'+q.options.map((o,i)=>'<button class="op jp'+(q.ob?' ob':'')+'" data-i="'+i+'"><b>'+'ABCD'[i]+'</b><span>'+jp(o)+'</span></button>').join('')+'</div>')
+ +'<div id="fb"></div></section>'
  +'<p class="note"><button class="hb" id="quit">처음 화면으로</button></p>';
  document.getElementById('hb').onclick=()=>{document.getElementById('ht').textContent=q.hint||''};
  document.getElementById('quit').onclick=home;
- document.getElementById('ops').onclick=e=>{const b=e.target.closest('.op');if(b)pick(+b.dataset.i)};
+ if(q.t==='sa'){const ai=document.getElementById('ai');ai.oninput=()=>{document.getElementById('aerr').textContent=''};
+  document.getElementById('af').onsubmit=e=>{e.preventDefault();if(ai.dataset.done)return;if(!norm(ai.value)){document.getElementById('aerr').textContent='답을 입력해 주세요';return}answer(isRight(q,ai.value),ai.value)};
+  setTimeout(()=>{try{ai.focus({preventScroll:true})}catch(e){}},50)}
+ else document.getElementById('ops').onclick=e=>{const b=e.target.closest('.op');if(b)pick(+b.dataset.i)};
  window.scrollTo(0,0);
 }
 function pick(i){
  const q=Q[order[pos]],btns=[...app.querySelectorAll('.op')];if(btns[0].dataset.done)return;
  btns.forEach((x,k)=>{x.dataset.done=1;if(k!==q.answer&&k!==i)x.classList.add('dim')});
- const ok=i===q.answer;btns[q.answer].classList.add('ok');
- if(round===1){S.seen[q.id]=(S.seen[q.id]||0)+1;if(ok){first++;delete S.wrong[q.id]}else S.wrong[q.id]=1;save()}
- if(!ok){btns[i].classList.add('ng');wrong.push(order[pos])}
+ const ok=i===q.answer;btns[q.answer].classList.add('ok');if(!ok)btns[i].classList.add('ng');
+ answer(ok);
+}
+function record(q,ok){if(round===1){S.seen[q.id]=(S.seen[q.id]||0)+1;if(ok){first++;delete S.wrong[q.id]}else S.wrong[q.id]=1;save()}if(!ok)wrong.push(order[pos])}
+function answer(ok,typed){
+ const q=Q[order[pos]];record(q,ok);
+ if(q.t==='sa'){const ai=document.getElementById('ai');ai.dataset.done=1;ai.readOnly=true;ai.classList.add(ok?'ok':'ng');ai.blur();app.querySelector('#af button').disabled=true}
  app.querySelector('.bar i').style.transform='scaleX('+((pos+1)/order.length)+')';
  const fb=document.getElementById('fb');
- fb.innerHTML='<p class="verdict" style="color:'+(ok?'var(--ok)':'var(--redink)')+'">'+(ok?'정답이에요':'아쉬워요')+'</p><div class="ex"><p class="f jp">'+jp(q.full)+'</p><p class="k">'+esc(q.ko)+'</p>'+(q.note?'<p class="n">'+esc(q.note)+'</p>':'')+'</div><button class="ghost" id="nx">'+(pos+1<order.length?'다음 문제':'결과 보기')+'</button>';
+ const corr=q.t==='sa'&&!ok?'<p class="mine">정답: <span class="jp" style="color:var(--ink);font-size:17px">'+jp(q.options[q.answer])+'</span></p><button class="ovr" id="ovr">맞게 쓴 거예요</button>':'';
+ fb.innerHTML='<p class="verdict" style="color:'+(ok?'var(--ok)':'var(--redink)')+'">'+(ok?'정답이에요':'아쉬워요')+'</p>'+corr+'<div class="ex"><p class="f jp">'+jp(q.full)+'</p><p class="k">'+esc(q.ko)+'</p>'+(q.note?'<p class="n">'+esc(q.note)+'</p>':'')+'</div><button class="ghost" id="nx">'+(pos+1<order.length?'다음 문제':'결과 보기')+'</button>';
  const nx=document.getElementById('nx');nx.onclick=()=>{pos++;pos<order.length?show():end()};
+ const ov=document.getElementById('ovr');if(ov)ov.onclick=()=>{wrong=wrong.filter(x=>x!==order[pos]);if(round===1){first++;delete S.wrong[q.id];save()}
+  const ai=document.getElementById('ai');ai.classList.remove('ng');ai.classList.add('ok');const v=fb.querySelector('.verdict');v.textContent='정답으로 처리했어요';v.style.color='var(--ok)';ov.remove()};
  nx.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function end(){
