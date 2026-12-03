@@ -73,6 +73,8 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 .hi span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .empty{font-size:14px;color:var(--soft)}
 .err{color:var(--redink);font-size:14px;margin:10px 0 0}
+.upd{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 12px 10px 14px;margin:0 0 14px;font-size:14px}
+.upd button{min-height:36px;padding:0 14px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px}
 .note{font-size:12px;color:var(--soft);text-align:center;margin-top:14px}
 @media(prefers-reduced-motion:reduce){.bar i,.sw input,.sw input::after{transition:none}}
 </style>
@@ -84,11 +86,12 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 <div><h1>때때로 일본어</h1><p class="sub">매일 퀴즈 · 틀린 문제는 다시</p></div>
 <label class="sw" for="furi">후리가나<input type="checkbox" id="furi" role="switch"></label>
 </header>
+<div id="upd"></div>
 <main id="app"><section class="card"><p class="empty">불러오는 중…</p></section></main>
 </div>
 <script>
 {
-const LV=['N5','N4','N3','N2','N1'],UPDATE='매일 오전 6시(한국 시간)';
+const LV=['N5','N4','N3','N2','N1'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.04';
 const K='nq2';
 let S={level:'N5',furi:false,count:15,log:[],seen:{},wrong:{}};
 try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)S=Object.assign(S,v)}catch(e){}
@@ -125,11 +128,12 @@ function home(){
  +(wcount?'<div style="height:10px"></div><button class="ghost" id="rev">틀렸던 문제 복습 ('+wcount+')</button>':'')
  +'<p class="err" id="err" role="alert"></p></section>'
  +'<section class="hist"><h2>최근 기록</h2>'+(hist.length?hist.map(h=>'<div class="hi"><span>'+esc(h.date)+' · '+esc(h.level)+(h.mode==='rev'?' 복습':'')+'</span><span>'+esc(h.score)+' / '+esc(h.total)+'</span></div>').join(''):'<p class="empty">아직 기록이 없어요. 첫 퀴즈를 풀어 보세요.</p>')+'</section>'
- +'<p class="note">기록은 이 기기의 브라우저에 저장돼요.</p>';
+ +'<p class="note">기록은 이 기기의 브라우저에 저장돼요 · 버전 '+VER+'</p><p class="note"><button class="hb" id="chk">업데이트 확인</button> <span id="chkmsg"></span></p>';
  app.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{S.level=x.dataset.l;save();home();if(!banks[S.level])load(S.level).then(()=>{if(!Q.length)home()}).catch(()=>{})});
  app.querySelectorAll('.seg').forEach(x=>x.onclick=()=>{S.count=+x.dataset.n;save();app.querySelectorAll('.seg').forEach(y=>y.setAttribute('aria-pressed',y===x))});
  document.getElementById('start').onclick=()=>start('new');
  const rv=document.getElementById('rev');if(rv)rv.onclick=()=>start('rev');
+ document.getElementById('chk').onclick=checkUpdate;
 }
 async function start(m){
  const err=document.getElementById('err');
@@ -182,7 +186,21 @@ home();
 load(S.level).then(()=>{if(!Q.length)home()}).catch(()=>{const e=document.getElementById('err');if(e)e.textContent='문제를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'});
 const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));
 idle(()=>LV.forEach(l=>load(l).catch(()=>{})));
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let reg=null,reloading=false;
+const hadCtrl=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+const inQuiz=()=>!!app.querySelector('.op');
+function showUpd(){document.getElementById('upd').innerHTML='<div class="upd"><span>새 버전이 있어요</span><button id="updb">지금 업데이트</button></div>';document.getElementById('updb').onclick=()=>{reloading=true;location.reload()}}
+async function refreshData(){for(const k in banks)delete banks[k];try{await load(S.level)}catch(e){}if(!inQuiz()&&!Q.length)home();LV.forEach(l=>load(l).catch(()=>{}))}
+async function checkUpdate(){const m=document.getElementById('chkmsg');if(m)m.textContent='확인 중…';
+ try{if(reg)await reg.update()}catch(e){}
+ await refreshData();
+ setTimeout(()=>{const n=document.getElementById('chkmsg');if(n&&!reloading)n.textContent='최신 상태예요'},1500)}
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtrl||reloading)return;if(inQuiz()||Q.length)showUpd();else{reloading=true;location.reload()}});
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{reg=r;r.update().catch(()=>{})}).catch(()=>{}));
+}
+let lastCheck=Date.now();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||Date.now()-lastCheck<60000)return;lastCheck=Date.now();if(reg)reg.update().catch(()=>{});refreshData()});
 }
 </script>
 </body>
