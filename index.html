@@ -110,7 +110,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['가나','한자','문법'],JL=['회화','단어'],KSUB=['히라가나','가타카나','섞어서'],LV=['히라가나','가타카나','가나 섞어서','한자 N5','한자 N4','단어','N5','N4','회화'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.06m';
+const KN=['가나','한자','문법'],JL=['회화','단어'],KSUB=['히라가나','가타카나','섞어서'],LV=['히라가나','가타카나','가나 섞어서','한자 N5','한자 N4','단어','N5','N4','회화'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.06n';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
@@ -180,7 +180,7 @@ let jaVoice=null;function pickVoice(){try{const v=speechSynthesis.getVoices();ja
 if(TTS){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
 const sayText=t=>String(t||'').replace(/（　）/g,'、、').replace(/\{([^|{}]+)\|([^{}]+)\}/g,'$2').replace(/[^\s「」]{1,6}[：:]/g,'').replace(/[「」（）()]/g,' ').replace(/\s+/g,' ').trim();
 const hk=s=>{let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)};
-let AU=new Set(),player=null;fetch('audio/index.json').then(r=>r.ok?r.json():[]).then(a=>{AU=new Set(a)}).catch(()=>{});
+let AU=new Set(),player=null;
 function playFile(k,btn){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
  if(TTS)try{speechSynthesis.cancel()}catch(e){}
  if(!player){player=new Audio();player.setAttribute('playsinline','');player.preload='auto'}
@@ -196,7 +196,7 @@ function speak(t,btn){if(!TTS)return;try{if(player)player.pause()}catch(e){}try{
  ss.speak(u);try{ss.resume()}catch(e){}}catch(e){showTtsErr(e&&e.message)}}
 function showTtsErr(m){const el=document.getElementById('ttserr');if(el)el.textContent='소리를 재생하지 못했어요'+(m?' ('+m+')':'')+'. 볼륨을 확인해 주세요.'}
 const SPK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-const spk=t=>1?'<button class="spk" data-say="'+esc(t)+'" aria-label="소리 듣기">'+SPK+'</button>':'';
+const spk=t=>0?'<button class="spk" data-say="'+esc(t)+'" aria-label="소리 듣기">'+SPK+'</button>':'';
 const fsz=q=>{if(!q.big&&!q.mid)return '';const n=sayText(q.q).replace(/\s/g,'').length,px=q.big?(n<=1?56:n<=3?44:n<=5?38:n<=8?32:28):(n<=4?36:n<=8?30:26);return ' style="font-size:'+px+'px"'};
 const JPRE=/[\u3040-\u30ff\u4e00-\u9fff]/;
 function canSayQ(q){return JPRE.test(q.q)&&!/읽는 법|읽을까요|어떤 /.test(q.sub||'')&&!/^[hk]-[rw]-/.test(q.id)&&!q.wr}
