@@ -108,7 +108,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['히라가나','가타카나','한자'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.05r';
+const KN=['히라가나','가타카나','한자'],JL=['N5','N4','N3','N2','N1'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.05s';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
@@ -116,15 +116,16 @@ const WORDS={h:'ねこ 네코 neko 고양이|いぬ 이누 inu 개|さかな 사
 k:'コーヒー 코-히- koohii 커피|テレビ 테레비 terebi 텔레비전|パン 팡 pan 빵|カメラ 카메라 kamera 카메라|タクシー 타쿠시- takushii 택시|ホテル 호테루 hoteru 호텔|ケーキ 케-키 keeki 케이크|ジュース 쥬-스 juusu 주스|バス 바스 basu 버스|トイレ 토이레 toire 화장실|レストラン 레스토랑 resutoran 레스토랑|スマホ 스마호 sumaho 스마트폰|ゲーム 게-무 geemu 게임|ギター 기타- gitaa 기타|ドラム 도라무 doramu 드럼|ピアノ 피아노 piano 피아노|メニュー 메뉴- menyuu 메뉴|コンビニ 콤비니 konbini 편의점|ラーメン 라-멘 raamen 라멘|ビール 비-루 biiru 맥주|シャツ 샤츠 shatsu 셔츠|ノート 노-토 nooto 노트|チーズ 치-즈 chiizu 치즈|ソファ 소파 sofa 소파|エレベーター 에레베-타- erebeetaa 엘리베이터|カレー 카레- karee 카레|サラダ 사라다 sarada 샐러드|アイス 아이스 aisu 아이스크림|ナイフ 나이후 naifu 나이프|ペン 펜 pen 펜'};
 function kanjiBank(T,lv){
  const rnd=a=>a.slice().sort(()=>Math.random()-.5);
- const near=(t,f)=>rnd(T.filter(u=>u!==t)).sort((a,b)=>Math.abs(f(a).length-f(t).length)-Math.abs(f(b).length-f(t).length)).slice(0,3);
+ const near=(t,f)=>{const o=[],seen=new Set([f(t)]);rnd(T.filter(u=>u!==t)).sort((a,b)=>Math.abs(f(a).length-f(t).length)-Math.abs(f(b).length-f(t).length)).forEach(u=>{if(o.length<3&&!seen.has(f(u))){seen.add(f(u));o.push(u)}});return o};
+ const cnt={};const kid=t=>{if(t._id)return t._id;cnt[t.k]=(cnt[t.k]||0)+1;return t._id=cnt[t.k]===1?t.k:t.k+'-'+t.w};T.forEach(kid);
  const share=t=>T.filter(u=>u!==t&&[...t.w].some(c=>/[一-鿿]/.test(c)&&u.w.includes(c)));
  const qs=[];
  T.forEach(t=>{
   const mo=[];rnd(T).forEach(u=>{if(mo.length<3&&u!==t&&u.m!==t.m&&!mo.includes(u.m))mo.push(u.m)});
-  qs.push({id:'kj-m-'+t.k,mid:1,q:t.w,sub:'뜻은?',options:[t.m].concat(mo),answer:0,hint:t.k+' = '+t.h,full:'{'+t.w+'|'+t.r+'}',ko:t.w+'('+t.r+') = '+t.m,note:t.k+' = '+t.h+' (참고: 한국식 훈음)'});
-  qs.push({id:'kj-w-'+t.k,mid:1,q:t.w,sub:'어떻게 읽을까요?',options:[t.r].concat(near(t,u=>u.r).map(u=>u.r)),answer:0,acc:[t.r],ph:'히라가나로 입력',hint:'뜻: '+t.m,full:'{'+t.w+'|'+t.r+'}',ko:t.w+'('+t.r+') = '+t.m,note:t.k+' = '+t.h});
-  const sh=share(t);const ds=rnd(sh).slice(0,2);rnd(T).forEach(u=>{if(ds.length<3&&u!==t&&!ds.includes(u))ds.push(u)});
-  qs.push({id:'kj-k-'+t.k,mid:1,ob:1,nosa:1,q:t.r,sub:'\''+t.m+'\'은(는) 한자로?',options:[t.w].concat(ds.map(u=>u.w)),answer:0,hint:t.k+' = '+t.h,full:'{'+t.w+'|'+t.r+'}',ko:t.w+'('+t.r+') = '+t.m,note:''});
+  qs.push({id:'kj-m-'+t._id,kj:t.k,mid:1,q:t.w,sub:'뜻은?',options:[t.m].concat(mo),answer:0,hint:t.k+' = '+t.h,full:'{'+t.w+'|'+t.r+'}',ko:t.w+'('+t.r+') = '+t.m,note:t.k+' = '+t.h+' (참고: 한국식 훈음)'});
+  qs.push({id:'kj-w-'+t._id,kj:t.k,mid:1,q:t.w,sub:'어떻게 읽을까요?',options:[t.r].concat(near(t,u=>u.r).map(u=>u.r)),answer:0,acc:[t.r],ph:'히라가나로 입력',hint:'뜻: '+t.m,full:'{'+t.w+'|'+t.r+'}',ko:t.w+'('+t.r+') = '+t.m,note:t.k+' = '+t.h});
+  const sh=share(t).filter(u=>u.w!==t.w);const ds=[];rnd(sh).forEach(u=>{if(ds.length<2&&!ds.some(d=>d.w===u.w))ds.push(u)});rnd(T).forEach(u=>{if(ds.length<3&&u!==t&&u.w!==t.w&&!ds.some(d=>d.w===u.w))ds.push(u)});
+  qs.push({id:'kj-k-'+t._id,kj:t.k,mid:1,ob:1,nosa:1,q:t.r,sub:'\''+t.m+'\'은(는) 한자로?',options:[t.w].concat(ds.map(u=>u.w)),answer:0,hint:t.k+' = '+t.h,full:'{'+t.w+'|'+t.r+'}',ko:t.w+'('+t.r+') = '+t.m,note:''});
  });
  return {level:lv,updated:'',kanji:1,questions:qs,T};
 }
@@ -266,7 +267,7 @@ function pick(i){
  const ok=i===q.answer;btns[q.answer].classList.add('ok');if(!ok)btns[i].classList.add('ng');
  answer(ok,q.options[i]);
 }
-const KEYS=['pt','app','id','q','sub','options','answer','hint','full','ko','note','acc','strict','ph','big','mid','ob','nosa'];
+const KEYS=['pt','app','kj','id','q','sub','options','answer','hint','full','ko','note','acc','strict','ph','big','mid','ob','nosa'];
 function snap(q){const o={};KEYS.forEach(k=>{if(q[k]!==undefined)o[k]=q[k]});return o}
 let undo=null;
 function track(q,ok){const lv=q.lv||KEY(),st=S.st[lv]=S.st[lv]||{a:0,w:0};st.a++;if(!ok)st.w++;
@@ -327,7 +328,7 @@ function noteList(){return Object.entries(S.miss).map(([id,m])=>Object.assign({i
 function analyze(L){const ch={},gr={},wd={};
  L.forEach(m=>{const q=m.q,w=m.n,kana=m.lv==='히라가나'||m.lv==='가타카나';let cs=[];
   if(kana){const t=String(q.full||'').split(' — ')[0].replace(/[ーっッ\s]/g,'');cs=t.match(/.[ゃゅょャュョ]?/g)||[]}
-  else if(String(m.lv).startsWith('한자'))cs=[q.id.split('-').pop()];
+  else if(String(m.lv).startsWith('한자'))cs=[q.kj||q.id.split('-')[2]];
   else cs=String(q.options[q.answer]).replace(RE,'$1').match(/[一-鿿]/g)||[];
   new Set(cs).forEach(c=>ch[c]=(ch[c]||0)+w);
   let word='';

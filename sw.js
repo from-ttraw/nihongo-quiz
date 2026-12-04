@@ -1,4 +1,4 @@
-const V='nq-v30';
+const V='nq-v31';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192-v3.png','icon-512-v3.png','icon-180-v3.png'];
 const DATA=['N5','N4','N3','N2','N1'].flatMap(l=>['data/'+l+'.json','data/K-'+l+'.json']);
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))),caches.open('nq-data').then(c=>Promise.all(DATA.map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{}))))]).then(()=>self.skipWaiting()))});
