@@ -1,6 +1,6 @@
-const V='nq-v36';
+const V='nq-v37';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192-v3.png','icon-512-v3.png','icon-180-v3.png'];
-const DATA=['data/N5.json','data/N4.json','data/KAIWA.json','data/K-N5.json','data/K-N4.json'];
+const DATA=['data/N5.json','data/N4.json','data/KAIWA.json','data/TANGO.json','data/K-N5.json','data/K-N4.json'];
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))),caches.open('nq-data').then(c=>Promise.all(DATA.map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{}))))]).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='nq-data'&&k!=='nq-font').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(0),ms))]);

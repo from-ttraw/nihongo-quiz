@@ -38,7 +38,8 @@ h1{font-size:22px;line-height:1.2;margin:0;font-weight:700}
 .sw input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
 .lbl{font-size:13px;color:var(--soft);margin:0 0 8px}
-.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:20px}.lv.jl{grid-template-columns:repeat(3,minmax(0,1fr))}.lv.jl .chip[data-l=회화]{font:700 16px "Noto Sans KR",sans-serif}.lv.kn{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px}.kjw{position:relative;display:grid}.qm{position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--soft);font:700 13px/1 "Noto Sans KR",sans-serif;display:grid;place-items:center;padding:0}.qm::before{content:"";position:absolute;inset:-10px}.qm[aria-expanded=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:20px}.subl{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin:-2px 0 10px;padding:6px;background:var(--bg);border-radius:12px}.subl button{min-height:38px;border-radius:9px;border:0;background:transparent;font-size:14px;color:var(--soft)}.subl button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:0 0 0 1px var(--line)}
+.lv.jl{grid-template-columns:repeat(3,minmax(0,1fr))}.lv.jl .chip[data-l=회화]{font:700 16px "Noto Sans KR",sans-serif}.lv.kn{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px}.kjw{position:relative;display:grid}.qm{position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--soft);font:700 13px/1 "Noto Sans KR",sans-serif;display:grid;place-items:center;padding:0}.qm::before{content:"";position:absolute;inset:-10px}.qm[aria-expanded=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .kjh{background:var(--bg);border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--soft)}.kjh b{color:var(--ink);font-weight:700}.kjh ol{margin:6px 0;padding-left:20px;color:var(--ink)}
 .lv.kn .chip{font:700 16px "Noto Sans KR",sans-serif}
 .q.mid{font-size:36px;line-height:1.3;margin:4px 0 6px}.op.ob span{font-size:26px}
@@ -108,7 +109,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['히라가나','가타카나','한자'],JL=['N5','N4','회화'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.06e';
+const KN=['가나','한자','단어'],JL=['N5','N4','회화'],KSUB=['히라가나','가타카나','섞어서'],LV=['히라가나','가타카나','가나 섞어서','한자 N5','한자 N4','단어','N5','N4','회화'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.06f';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
@@ -130,6 +131,19 @@ function kanjiBank(T,lv){
  return {level:lv,updated:'',kanji:1,questions:qs,T};
 }
 
+function wordBank(T){
+ const rnd=a=>a.slice().sort(()=>Math.random()-.5),KJ=/[一-鿿]/;
+ const mk=t=>KJ.test(t.w)?'{'+t.w+'|'+t.r+'}':t.w;
+ const pick=(t,f)=>{const o=[],seen=new Set([f(t)]);const same=rnd(T.filter(u=>u!==t&&u.cat===t.cat)),rest=rnd(T.filter(u=>u!==t&&u.cat!==t.cat));
+  for(const u of same.concat(rest)){if(o.length>=3)break;const v=f(u);if(!seen.has(v)){seen.add(v);o.push(u)}}return o};
+ const qs=[];
+ T.forEach(t=>{const W=mk(t),ex=t.w+(KJ.test(t.w)?'('+t.r+')':'')+' = '+t.m;
+  qs.push({id:'tg-m-'+t.w,pt:t.cat,big:1,q:W,sub:'뜻은?',options:[t.m].concat(pick(t,u=>u.m).map(u=>u.m)),answer:0,hint:t.cat,full:W,ko:ex,note:''});
+  qs.push({id:'tg-j-'+t.w,pt:t.cat,mid:1,ob:1,q:t.m,sub:'일본어로?',options:[W].concat(pick(t,mk).map(mk)),answer:0,acc:[t.w,t.r],ph:'일본어로 입력 (히라가나도 OK)',hint:t.cat,full:W,ko:ex,note:''});
+  if(KJ.test(t.w))qs.push({id:'tg-r-'+t.w,pt:t.cat,big:1,q:t.w,sub:'읽는 법은?',options:[t.r].concat(pick(t,u=>u.r).map(u=>u.r)),answer:0,acc:[t.r],ph:'히라가나로 입력',hint:'뜻: '+t.m,full:W,ko:ex,note:''});
+ });
+ return {level:'단어',updated:'',words:1,questions:qs};
+}
 function kanaBank(kind){
  const T=KANA_T.split('|').map(x=>{const[h,k,r,ko]=x.split(' ');return{c:kind==='h'?h:k,r,ko}});
  const by={};T.forEach(t=>by[t.c]=t);
@@ -155,10 +169,13 @@ function kanaBank(kind){
 const K='nq2';
 let S={level:'N5',furi:false,count:15,qt:'mc',set:'mc15',log:[],seen:{},wrong:{}};
 try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v)S=Object.assign(S,v)}catch(e){}
-if(S.level==='한자'){S.level='N5';S.kj=true}
+if(S.level==='히라가나'||S.level==='가타카나'){S.kana=S.level;S.level='가나'}
+if(S.kj&&(S.level==='N5'||S.level==='N4')){S.kjLv=S.level;S.level='한자'}delete S.kj;
+if(!KSUB.includes(S.kana))S.kana='히라가나';if(!['N5','N4'].includes(S.kjLv))S.kjLv='N5';
 if(['N3','N2','N1'].includes(S.level))S.level='N5';if(!['N5','N4'].includes(S.lastN))S.lastN='N5';
-const isKana=l=>l==='히라가나'||l==='가타카나';
-const KEY=()=>isKana(S.level)||S.level==='회화'?S.level:(S.kj?'한자 '+S.level:S.level);
+const isKana=l=>l==='히라가나'||l==='가타카나'||l==='가나 섞어서';
+const KEY=()=>S.level==='가나'?(S.kana==='섞어서'?'가나 섞어서':S.kana):S.level==='한자'?'한자 '+S.kjLv:S.level;
+if(![...KN,...JL].includes(S.level))S.level='N5';
 if(!S.miss)S.miss={};if(!S.st)S.st={};
 if(!S.set)S.set=(S.qt==='mix'||S.qt==='sa')?'mix20':'mc15';
 const SETS={mc15:{n:15,t:'mc',a:'15문제',b:'객관식'},mix20:{n:20,t:'mix',a:'20문제',b:'주관식 혼합'}};
@@ -177,6 +194,8 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function load(lv){
  if(banks[lv])return Promise.resolve(banks[lv]);
  if(lv==='히라가나'||lv==='가타카나'){banks[lv]=kanaBank(lv==='히라가나'?'h':'k');return Promise.resolve(banks[lv])}
+ if(lv==='가나 섞어서'){const a=kanaBank('h'),b=kanaBank('k');banks[lv]={level:lv,updated:'',kana:1,questions:a.questions.concat(b.questions)};return Promise.resolve(banks[lv])}
+ if(lv==='단어'){if(loading[lv])return loading[lv];return loading[lv]=fetch('data/TANGO.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{banks[lv]=wordBank(d.words);delete loading[lv];return banks[lv]}).catch(e=>{delete loading[lv];throw e})}
  if(lv.startsWith('한자 ')){if(loading[lv])return loading[lv];const n=lv.slice(3);return loading[lv]=fetch('data/K-'+n+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{banks[lv]=kanjiBank(d.kanji,lv);delete loading[lv];return banks[lv]}).catch(e=>{delete loading[lv];throw e})}
  if(loading[lv])return loading[lv];
  return loading[lv]=fetch('data/'+(lv==='회화'?'KAIWA':lv)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{banks[lv]=d;delete loading[lv];return d}).catch(e=>{delete loading[lv];throw e});
@@ -235,18 +254,20 @@ function home(){
  const runs=(S.runs||[]).filter(r=>r.items&&r.items.length).slice().reverse().slice(0,10);
  const b=banks[KEY()],wcount=Object.keys(S.miss).length;
  const total=b?b.questions.length:0,un=b?b.questions.filter(q=>!S.seen[q.id]).length:0,nw=b?b.questions.filter(q=>q.added===b.updated).length:0;
- app.innerHTML='<section class="card"><p class="lbl">단계</p><div class="lv kn">'+['히라가나','가타카나'].map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'<div class="kjw"><button class="chip" id="kj" aria-pressed="'+(!!S.kj&&!isKana(S.level)&&S.level!=='회화')+'">한자</button><button class="qm" id="kjq" aria-label="한자 설정 안내" aria-expanded="'+!!kjHelp+'">?</button></div></div>'+(kjHelp?'<div class="kjh" id="kjh"><b>한자 등급별 설정</b><ol><li>\'한자\'를 눌러 켜요.</li><li>아래 N5·N4 중 하나를 골라요.</li><li>그 등급의 한자 문제(뜻·음, 단어 읽기)가 나와요.</li></ol>한자를 다시 누르면 꺼지고, N5·N4 문법 문제로 돌아가요. 히라가나·가타카나를 고르면 한자는 자동으로 꺼져요.</div>':'')+'<div class="lv jl">'+JL.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div>'
+ app.innerHTML='<section class="card"><p class="lbl">단계</p><div class="lv kn">'+KN.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div>'
+ +(S.level==='가나'?'<div class="subl">'+KSUB.map(k=>'<button data-k="'+k+'" aria-pressed="'+(k===S.kana)+'">'+k+'</button>').join('')+'</div>':S.level==='한자'?'<div class="subl">'+['N5','N4'].map(k=>'<button data-j="'+k+'" aria-pressed="'+(k===S.kjLv)+'">한자 '+k+'</button>').join('')+'</div>':'')
+ +'<div class="lv jl">'+JL.map(l=>'<button class="chip" data-l="'+l+'" aria-pressed="'+(l===S.level)+'">'+l+'</button>').join('')+'</div>'
  +'<p class="lbl">문제 유형</p><div class="row">'+Object.entries(SETS).map(([k,c])=>'<button class="seg set" data-s="'+k+'" aria-pressed="'+(k===S.set)+'"><span style="display:block;font-weight:700">'+c.a+'</span><span style="display:block;font-size:13px;opacity:.75">'+c.b+'</span></button>').join('')+'</div>'
- +(S.level==='회화'?'<div class="info"><span>여행과 현지 친구와의 대화에서 바로 쓰는 표현이 나와요. 새 문제는 '+UPDATE+'에 자동으로 추가돼요.</span></div>':isKana(S.level)?'<div class="info"><span>글자 → 읽기, 읽기 → 글자, 단어 읽기 문제가 섞여 나와요.</span></div>':S.kj?'<div class="info"><span>'+esc(S.level)+' 한자의 뜻·음, 단어 읽기 문제가 섞여 나와요. 새 한자는 '+UPDATE+'에 자동으로 추가돼요.</span></div>':'<div class="info"><span>새 문제는 '+UPDATE+'에 자동으로 추가돼요.</span></div>')
+ +'<div class="info"><span>'+({'회화':'여행과 현지 친구와의 대화에서 바로 쓰는 표현이 나와요. 새 문제는 '+UPDATE+'에 자동으로 추가돼요.','가나':'글자 → 읽기, 읽기 → 글자, 짧은 단어 읽기 문제가 섞여 나와요.','한자':esc(S.kjLv)+' 한자가 들어간 단어의 뜻과 읽기 문제가 나와요. 새 단어는 '+UPDATE+'에 자동으로 추가돼요.','단어':'여행과 일상에서 자주 쓰는 단어를 주제별로 익혀요. 새 단어는 '+UPDATE+'에 자동으로 추가돼요.'}[S.level]||'새 문제는 '+UPDATE+'에 자동으로 추가돼요.')+'</span></div>'
  +'<button class="go" id="start">'+(un?'새 문제 풀기':'문제 풀기')+'</button>'
  +(wcount?'<div style="height:10px"></div><button class="ghost" id="rev">오답 노트 ('+wcount+')</button>':'')
  +'<p class="err" id="err" role="alert"></p></section>'
  +(runs.length?'<section class="hist"><h2>최근 기록</h2>'+runs.map((r,i)=>'<div class="hi"><span>'+esc(r.date.replace(/-/g,'.'))+' · '+esc(r.level)+'</span><button class="hb rvb" data-r="'+i+'">문제 보기</button></div>').join('')+'</section>':'')
  +'<p class="note">기록은 이 기기의 브라우저에 저장돼요.<br>홈 화면 아이콘을 삭제하면 기록도 함께 지워질 수 있어요.<br>버전 '+VER+'</p>';
  const relo=()=>{save();home();const k=KEY();if(!banks[k])load(k).then(()=>{if(!Q.length)home()}).catch(()=>{})};
- app.querySelectorAll('.chip[data-l]').forEach(x=>x.onclick=()=>{S.level=x.dataset.l;if(S.level==='N5'||S.level==='N4')S.lastN=S.level;relo()});
- document.getElementById('kjq').onclick=()=>{kjHelp=!kjHelp;home()};
- document.getElementById('kj').onclick=()=>{if(isKana(S.level)||S.level==='회화'){S.level=S.lastN||'N5';S.kj=true}else S.kj=!S.kj;relo()};
+ app.querySelectorAll('.chip[data-l]').forEach(x=>x.onclick=()=>{S.level=x.dataset.l;relo()});
+ app.querySelectorAll('.subl [data-k]').forEach(x=>x.onclick=()=>{S.kana=x.dataset.k;relo()});
+ app.querySelectorAll('.subl [data-j]').forEach(x=>x.onclick=()=>{S.kjLv=x.dataset.j;relo()});
  app.querySelectorAll('.seg.set').forEach(x=>x.onclick=()=>{S.set=x.dataset.s;applySet();save();app.querySelectorAll('.seg.set').forEach(y=>y.setAttribute('aria-pressed',y===x))});
  document.getElementById('start').onclick=()=>start('new');
  const rv=document.getElementById('rev');if(rv)rv.onclick=()=>notebook();
@@ -346,7 +367,7 @@ function pickNote(L,n){
 }
 function noteList(){return Object.entries(S.miss).map(([id,m])=>Object.assign({id},m)).filter(m=>nf==='전체'||m.lv===nf).sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last))}
 function analyze(L){const ch={},gr={},wd={};
- L.forEach(m=>{const q=m.q,w=m.n,kana=m.lv==='히라가나'||m.lv==='가타카나';let cs=[];
+ L.forEach(m=>{const q=m.q,w=m.n,kana=isKana(m.lv);let cs=[];
   if(kana){const t=String(q.full||'').split(' — ')[0].replace(/[ーっッ\s]/g,'');cs=t.match(/.[ゃゅょャュョ]?/g)||[]}
   else if(String(m.lv).startsWith('한자'))cs=[q.kj||q.id.split('-')[2]];
   else cs=String(q.options[q.answer]).replace(RE,'$1').match(/[一-鿿]/g)||[];
@@ -388,7 +409,7 @@ const hadCtrl=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
 const inQuiz=()=>!!app.querySelector('.op');
 function showUpd(){document.getElementById('upd').innerHTML='<div class="upd"><span>새 버전이 있어요</span><button id="updb">지금 업데이트</button></div>';document.getElementById('updb').onclick=()=>{reloading=true;location.reload()}}
 async function refreshData(){for(const k in banks)delete banks[k];try{await load(KEY())}catch(e){}if(!inQuiz()&&!Q.length)home();JL.forEach(l=>load(l).catch(()=>{}))}
-const lowLv=l=>/^((한자 )?N[45]|회화)$/.test(String(l||''));
+const lowLv=l=>/^((한자 )?N[45]|회화|단어)$/.test(String(l||''));
 function setBar(v){document.getElementById('bbar').hidden=!v}
 document.getElementById('bh').onclick=()=>{home();window.scrollTo(0,0)};
 document.getElementById('bu').onclick=()=>checkUpdate();
