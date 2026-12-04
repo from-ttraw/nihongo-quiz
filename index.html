@@ -68,6 +68,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 .op.ok{border-color:var(--okln);background:var(--okbg);color:var(--ok)}.op.ok b{border-color:var(--ok);color:var(--ok)}
 .op.ng{border-color:var(--red);background:var(--redbg);color:var(--redink)}.op.ng b{border-color:var(--red);color:var(--redink)}
 .op.dim{color:var(--soft)}
+.qrow,.frow{display:flex;align-items:flex-start;gap:10px}.qrow .q,.frow .f{flex:1}.spk{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--soft);display:grid;place-items:center;padding:0;margin-top:2px}.spk.on{color:var(--red);border-color:var(--red)}.q.big~.spk{margin-top:14px}
 .verdict{font-weight:700;margin:12px 0 8px}
 .ex{background:var(--bg);border-radius:14px;padding:14px 16px;margin:0 0 16px}
 .ex .f{font-size:18px;line-height:1.8;margin:0}.ex .k{font-size:15px;color:var(--soft);margin:4px 0 0}
@@ -109,7 +110,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['가나','한자','문법'],JL=['회화','단어'],KSUB=['히라가나','가타카나','섞어서'],LV=['히라가나','가타카나','가나 섞어서','한자 N5','한자 N4','단어','N5','N4','회화'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.06h';
+const KN=['가나','한자','문법'],JL=['회화','단어'],KSUB=['히라가나','가타카나','섞어서'],LV=['히라가나','가타카나','가나 섞어서','한자 N5','한자 N4','단어','N5','N4','회화'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.06i';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
@@ -174,6 +175,17 @@ if(S.kj&&(S.level==='N5'||S.level==='N4')){S.kjLv=S.level;S.level='한자'}delet
 if(S.level==='N5'||S.level==='N4'){S.gLv=S.level;S.level='문법'}if(!['N5','N4'].includes(S.gLv))S.gLv='N5';
 if(!KSUB.includes(S.kana))S.kana='히라가나';if(!['N5','N4'].includes(S.kjLv))S.kjLv='N5';
 if(['N3','N2','N1'].includes(S.level))S.level='N5';if(!['N5','N4'].includes(S.lastN))S.lastN='N5';
+const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+let jaVoice=null;function pickVoice(){try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja(-|_|$)/i.test(x.lang)&&/Kyoko|O-ren|Google|Nanami|Haruka/i.test(x.name))||v.find(x=>/^ja/i.test(x.lang))||null}catch(e){}}
+if(TTS){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+const sayText=t=>String(t||'').replace(/（　）/g,'、、').replace(/\{([^|{}]+)\|([^{}]+)\}/g,'$2').replace(/[^\s「」]{1,6}[：:]/g,'').replace(/[「」（）()]/g,' ').replace(/\s+/g,' ').trim();
+function say(t,btn){if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sayText(t));u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=.9;
+ if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)}catch(e){}}
+const SPK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const spk=t=>TTS?'<button class="spk" data-say="'+esc(t)+'" aria-label="소리 듣기">'+SPK+'</button>':'';
+const JPRE=/[\u3040-\u30ff\u4e00-\u9fff]/;
+function canSayQ(q){return JPRE.test(q.q)&&!/읽는 법|읽을까요|어떤 /.test(q.sub||'')&&!/^[hk]-[rw]-/.test(q.id)&&!q.wr}
+document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b){e.preventDefault();e.stopPropagation();say(b.dataset.say,b)}},true);
 const lvName=k=>/^N[45]$/.test(k)?'문법 '+k:k;
 const isKana=l=>l==='히라가나'||l==='가타카나'||l==='가나 섞어서';
 const KEY=()=>S.level==='가나'?(S.kana==='섞어서'?'가나 섞어서':S.kana):S.level==='한자'?'한자 '+S.kjLv:S.level==='문법'?S.gLv:S.level;
@@ -293,7 +305,7 @@ function show(){
  setBar(false);
  const q=Q[order[pos]];
  app.innerHTML='<section class="card"><div class="top"><span>'+esc(lvName(q.lv||KEY()))+' · '+(round===1?(mode==='note'?'오답 노트':'1회차')+(q.app?' · 응용':''):'틀린 문제 다시 · '+round+'회차')+'</span><span>'+(pos+1)+' / '+order.length+'</span></div><div class="bar"><i style="transform:scaleX('+(pos/order.length)+')"></i></div>'
- +'<p class="q jp'+(q.big?' big':q.mid?' mid':'')+'">'+jp(q.q,q.vm&&lowLv(q.lv||KEY()))+'</p>'+(cue(q)?'<p class="qs">'+kt(cue(q))+'</p>':'')
+ +'<div class="qrow"><p class="q jp'+(q.big?' big':q.mid?' mid':'')+'">'+jp(q.q,q.vm&&lowLv(q.lv||KEY()))+'</p>'+(canSayQ(q)?spk(q.q):'')+'</div>'+(cue(q)?'<p class="qs">'+kt(cue(q))+'</p>':'')
  +'<div class="hintrow"><button class="hb" id="hb">힌트</button><span class="ht" id="ht"></span></div>'
  +(q.t==='sa'?'<form class="ans" id="af" autocomplete="off"><input id="ai" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="'+esc(q.ph||'히라가나나 한자로 입력')+'" aria-label="답 입력"><button type="submit">확인</button></form><p class="err" id="aerr" role="alert" style="margin:0 0 8px"></p>'
  :'<div id="ops">'+q.options.map((o,i)=>'<button class="op jp'+(q.ob?' ob':'')+'" data-i="'+i+'"><b>'+'ABCD'[i]+'</b><span>'+jp(o)+'</span></button>').join('')+'</div>')
@@ -328,10 +340,11 @@ function answer(ok,typed){
  if(q.t==='sa'){const ai=document.getElementById('ai');ai.dataset.done=1;ai.readOnly=true;ai.classList.add(ok?'ok':'ng');ai.blur();app.querySelector('#af button').disabled=true}
  app.querySelector('.bar i').style.transform='scaleX('+((pos+1)/order.length)+')';
  const F=lowLv(q.lv||KEY());
+ {const qr=app.querySelector('.qrow');if(qr&&!qr.querySelector('.spk')&&JPRE.test(q.q)&&!q.wr)qr.insertAdjacentHTML('beforeend',spk(q.q))}
  if(F){app.querySelector('.q').innerHTML=jp(q.q,1);app.querySelectorAll('.op span').forEach((sp,k)=>sp.innerHTML=jp(q.options[k],1))}
  const fb=document.getElementById('fb');
  const corr=q.t==='sa'&&!ok?'<p class="mine">정답: <span class="jp" style="color:var(--ink);font-size:17px">'+jp(q.options[q.answer],F)+'</span></p>':'';
- fb.innerHTML='<p class="verdict" style="color:'+(ok?'var(--ok)':'var(--redink)')+'">'+(ok?'정답이에요':'아쉬워요')+'</p>'+corr+'<div class="ex"><p class="f jp">'+jp(q.full,F)+'</p><p class="k">'+kt(q.ko,F)+'</p>'+(q.note?'<p class="n">'+kt(q.note,F)+'</p>':'')+'</div><button class="ghost" id="nx">'+(pos+1<order.length?'다음 문제':'결과 보기')+'</button>';
+ fb.innerHTML='<p class="verdict" style="color:'+(ok?'var(--ok)':'var(--redink)')+'">'+(ok?'정답이에요':'아쉬워요')+'</p>'+corr+'<div class="ex"><div class="frow"><p class="f jp">'+jp(q.full,F)+'</p>'+(JPRE.test(q.full)?spk(q.full):'')+'</div><p class="k">'+kt(q.ko,F)+'</p>'+(q.note?'<p class="n">'+kt(q.note,F)+'</p>':'')+'</div><button class="ghost" id="nx">'+(pos+1<order.length?'다음 문제':'결과 보기')+'</button>';
  const nx=document.getElementById('nx');nx.onclick=()=>{pos++;pos<order.length?show():end()};
  nx.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
@@ -354,7 +367,7 @@ function review(R,onlyWrong,back){
  app.innerHTML='<section class="card nb"><h2>'+esc(R.level)+' 풀이</h2><p class="empty" style="margin:-4px 0 12px">'+esc(R.date)+' · '+R.items.filter(x=>x.ok).length+' / '+R.items.length+' 정답</p>'
  +(wc?'<div class="flt"><button data-w="0" aria-pressed="'+!onlyWrong+'">전체</button><button data-w="1" aria-pressed="'+!!onlyWrong+'">틀린 문제만 ('+wc+')</button></div>':'')
  +items.map(x=>{const q=x.q,ans=q.options[q.answer];return '<details class="mi"><summary><div class="h"><span>'+x.n+'번'+(x.t==='sa'?' · 주관식':'')+'</span><b style="color:'+(x.ok?'var(--ok)':'var(--redink)')+'">'+(x.ok?(x.fixed?'정답 처리':'정답'):'오답')+'</b></div><div class="qq jp">'+jp(q.q,F)+'</div>'+(q.sub?'<div class="aa">'+kt(q.sub,F)+'</div>':'')
-  +'<div class="aa">내 답: <span class="jp" style="color:'+(x.ok?'var(--ok)':'var(--redink)')+'">'+(x.t==='sa'?esc(x.mine):jp(x.mine,F))+'</span></div>'+(x.ok?'':'<div class="aa">정답: <span class="jp" style="color:var(--ink)">'+jp(ans,F)+'</span></div>')+'</summary><div class="ex"><p class="f jp">'+jp(q.full,F)+'</p><p class="k">'+kt(q.ko,F)+'</p>'+(q.note?'<p class="n">'+kt(q.note,F)+'</p>':'')+'</div></details>'}).join('')
+  +'<div class="aa">내 답: <span class="jp" style="color:'+(x.ok?'var(--ok)':'var(--redink)')+'">'+(x.t==='sa'?esc(x.mine):jp(x.mine,F))+'</span></div>'+(x.ok?'':'<div class="aa">정답: <span class="jp" style="color:var(--ink)">'+jp(ans,F)+'</span></div>')+'</summary><div class="ex"><div class="frow"><p class="f jp">'+jp(q.full,F)+'</p>'+spk(q.full)+'</div><p class="k">'+kt(q.ko,F)+'</p>'+(q.note?'<p class="n">'+kt(q.note,F)+'</p>':'')+'</div></details>'}).join('')
  +'<p class="note" style="margin:4px 0 12px">문제를 누르면 해설이 펼쳐져요.</p><button class="ghost" id="rh">처음 화면으로</button></section>';
  app.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>review(R,b.dataset.w==='1',back));
  const rh=document.getElementById('rh');rh.textContent=back===end?'결과로 돌아가기':'처음 화면으로';rh.onclick=()=>back();curRev=[R,back];window.scrollTo(0,0);
@@ -393,7 +406,7 @@ function notebook(){
  +(L.length?'<button class="go" id="np">오답 노트 문제 풀기 ('+Math.min(L.length,S.count)+')</button><p class="note" style="margin-top:8px">두 번 연속 맞히면 오답 노트에서 빠져요.</p>':'<p class="empty">틀린 문제가 없어요. 문제를 풀면 여기에 모여요.</p>')
  +(A.ch.length?'<h2>자주 틀리는 단어</h2><div class="chips">'+A.ch.map(([c,n])=>'<span class="kc"><b>'+esc(c)+'</b><span>×'+n+'</span></span>').join('')+'</div>':'')
  +(A.gr.length?'<h2>자주 틀리는 문법</h2><div class="chips">'+A.gr.map(([g,n])=>'<span class="gc jp">'+esc(g)+'<span>×'+n+'</span></span>').join('')+'</div>':'')
- +(L.length?'<h2>틀린 문제 ('+L.length+')</h2>'+L.slice(0,40).map(m=>{const q=m.q,F=lowLv(m.lv);return '<details class="mi"><summary><div class="h"><span>'+esc(m.lv)+' · '+esc(m.last)+'</span><b>'+m.n+'번 틀림</b></div><div class="qq jp">'+jp(q.q,F)+'</div><div class="aa">정답: <span class="jp">'+jp(q.options[q.answer],F)+'</span></div></summary><div class="ex"><p class="f jp">'+jp(q.full,F)+'</p><p class="k">'+kt(q.ko,F)+'</p>'+(q.note?'<p class="n">'+kt(q.note,F)+'</p>':'')+'</div></details>'}).join(''):'')
+ +(L.length?'<h2>틀린 문제 ('+L.length+')</h2>'+L.slice(0,40).map(m=>{const q=m.q,F=lowLv(m.lv);return '<details class="mi"><summary><div class="h"><span>'+esc(m.lv)+' · '+esc(m.last)+'</span><b>'+m.n+'번 틀림</b></div><div class="qq jp">'+jp(q.q,F)+'</div><div class="aa">정답: <span class="jp">'+jp(q.options[q.answer],F)+'</span></div></summary><div class="ex"><div class="frow"><p class="f jp">'+jp(q.full,F)+'</p>'+spk(q.full)+'</div><p class="k">'+kt(q.ko,F)+'</p>'+(q.note?'<p class="n">'+kt(q.note,F)+'</p>':'')+'</div></details>'}).join(''):'')
  +'</section>';
  app.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{nf=b.dataset.f;notebook()});
  const np=document.getElementById('np');if(np)np.onclick=()=>start('note');
