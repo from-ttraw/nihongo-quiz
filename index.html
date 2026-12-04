@@ -108,7 +108,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['히라가나','가타카나','한자'],JL=['N5','N4','회화'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.06b';
+const KN=['히라가나','가타카나','한자'],JL=['N5','N4','회화'],LV=KN.concat(JL),UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.06c';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
@@ -195,15 +195,22 @@ function isRight(q,v){const n=norm(v);if(!n)return false;return accepted(q).some
 function assignTypes(){const el=Q.map((q,i)=>canSA(q)?i:-1).filter(i=>i>=0);
  Q.forEach(q=>q.t='mc');
  if(S.qt==='sa')el.forEach(i=>Q[i].t='sa');
- else if(S.qt==='mix'){const n=Math.min(el.length,Math.round(Q.length*0.3));shuffle(el).slice(0,n).forEach(i=>Q[i].t='sa')}}
+ else if(S.qt==='mix'){const n=Math.min(el.length,Math.round(Q.length*(KEY()==='회화'&&mode!=='note'?0.2:0.3)));shuffle(el).slice(0,n).forEach(i=>Q[i].t='sa')}
+ if(S.qt==='mix'&&KEY()==='회화'&&mode!=='note'){const wc=Q.map((q,i)=>i).filter(i=>Q[i].t!=='sa'&&!Q[i].vm&&Q[i].full&&Q[i].ko&&Q[i].full.replace(RE,'$1').length<=18&&!/[：:]/.test(Q[i].full));
+  shuffle(wc).slice(0,Math.round(Q.length*0.2)).forEach(i=>{const q=Q[i],f=q.full;Q[i]=Object.assign({},q,{q:koC(q.ko),sub:'일본어로 써 보세요',options:[f,'','',''],answer:0,acc:[f.replace(RE,'$1'),f.replace(RE,'$2')].concat(q.alt||[]),ph:'일본어로 입력 (히라가나만 써도 돼요)',wr:1,t:'sa',big:0,mid:0})})}}
 function newRun(lv){cur={date:today(),level:lv,items:[]};if(lv!=='오답 노트'){S.runs=(S.runs||[]).filter(r=>r.items&&r.items.length).concat([cur]).slice(-30)}delete S.last;save()}
 function missPts(){const o=new Set();Object.values(S.miss||{}).forEach(m=>{if(m.q&&m.q.pt)o.add(m.q.pt)});return o}
-function vary(q,qs){
- const n=(S.seen||{})[q.id]||0;if(!n||n%2===0||q.acc||!q.full||!q.ko||/뜻/.test(q.sub||''))return q;
- const pool=shuffle(qs.filter(x=>x.id!==q.id&&x.ko&&x.ko!==q.ko&&!/[\u3040-\u30ff\u4e00-\u9fff]/.test(x.ko)));
- const ko=[];for(const x of pool){if(ko.length>=3)break;if(!ko.includes(x.ko))ko.push(x.ko)}
+const koC=k=>String(k||'').replace(/^\([^)]*\)\s*/,'');
+function vary(q,qs,force){
+ const n=(S.seen||{})[q.id]||0;if(!force&&(!n||n%2===0))return q;
+ if(q.acc||q.vm||q.wr||!q.full||!q.ko||/뜻/.test(q.sub||''))return q;
+ const ans=koC(q.ko);let ko=[];
+ if(Array.isArray(q.kx)&&q.kx.length>=3)ko=shuffle(q.kx.map(koC)).slice(0,3);
+ else{const pool=shuffle(qs.filter(x=>x.id!==q.id&&x.ko&&koC(x.ko)!==ans&&!/[぀-ヿ一-鿿]/.test(x.ko)));
+  pool.sort((a,b)=>(b.pt===q.pt)-(a.pt===q.pt)||Math.abs(koC(a.ko).length-ans.length)-Math.abs(koC(b.ko).length-ans.length));
+  for(const x of pool){if(ko.length>=3)break;const k=koC(x.ko);if(!ko.includes(k))ko.push(k)}}
  if(ko.length<3)return q;
- return Object.assign({},q,{q:q.full,sub:'이 문장의 뜻은?',options:[q.ko].concat(ko),answer:0,hint:q.hint,vm:1});
+ return Object.assign({},q,{q:q.full,sub:'이 문장의 뜻은?',options:[ans].concat(ko),answer:0,vm:1});
 }
 function pickSet(bank,n){
  const seen=S.seen||{},qs=bank.questions,mp=missPts();
@@ -249,7 +256,10 @@ async function start(m){
  mode=m;
  const src=pickSet(b,S.count);
  if(!src.length){if(err)err.textContent='풀 문제가 없어요.';return}
- newRun(KEY());Q=src.map(prep);assignTypes();order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();
+ const lvK=KEY();
+ if(/^(N5|N4|회화)$/.test(lvK)){const cand=src.map((q,i)=>i).filter(i=>!src[i].vm&&!src[i].acc&&src[i].full&&src[i].ko&&!/뜻/.test(src[i].sub||''));
+  shuffle(cand).slice(0,Math.round(src.length*(lvK==='회화'?0.2:1/3))).forEach(i=>{src[i]=vary(src[i],b.questions,1)})}
+ newRun(lvK);Q=src.map(prep);assignTypes();order=Q.map((_,i)=>i);pos=0;round=1;wrong=[];first=0;show();
 }
 function show(){
  setBar(false);
@@ -275,7 +285,7 @@ function pick(i){
  const ok=i===q.answer;btns[q.answer].classList.add('ok');if(!ok)btns[i].classList.add('ng');
  answer(ok,q.options[i]);
 }
-const KEYS=['pt','app','kj','id','q','sub','options','answer','hint','full','ko','note','acc','strict','ph','big','mid','ob','nosa'];
+const KEYS=['pt','app','kj','vm','wr','kx','alt','id','q','sub','options','answer','hint','full','ko','note','acc','strict','ph','big','mid','ob','nosa'];
 function snap(q){const o={};KEYS.forEach(k=>{if(q[k]!==undefined)o[k]=q[k]});return o}
 let undo=null;
 function track(q,ok){const lv=q.lv||KEY(),st=S.st[lv]=S.st[lv]||{a:0,w:0};st.a++;if(!ok)st.w++;
