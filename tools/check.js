@@ -1,0 +1,17 @@
+// 주관식 채점 검사: node tools/check.js  (실패가 있으면 종료 코드 1)
+const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');
+const src=fs.readFileSync(path.join(R,'index.html'),'utf8').split('<script>')[1].split('</script>')[0];
+const g=re=>{const m=src.match(re);if(!m)throw new Error('index.html에서 찾지 못함: '+re);return m[0]};
+const code=g(/const RE=[^;]*;/)+g(/const norm=[^\n]*/)+';const toHira='+g(/toHira=s=>[^;]*;/).slice(7)+g(/function accepted[^\n]*/)+'\n'+src.slice(src.indexOf('function units'),src.indexOf('function assignTypes'))+';return [isRight,RE]';
+const [isRight,RE]=new Function(code)();
+const kj=s=>s.replace(RE,'$1'),kn=s=>s.replace(RE,'$2');
+// 첫 번째 {漢字|よみ}만 한자로, 나머지는 히라가나로 (섞어 쓰기)
+const mix=s=>{let i=0;return s.replace(RE,(m,k,r)=>i++===0?k:r)};
+const JP=/[぀-ヿ一-鿿]/;let n=0,bad=[];
+for(const f of ['N5','N4','KAIWA']){const p=path.join(R,'data',f+'.json');if(!fs.existsSync(p))continue;
+ for(const q of JSON.parse(fs.readFileSync(p,'utf8')).questions){const a=q.options[q.answer];if(!JP.test(a))continue;n++;
+  const must=[kj(a),kn(a),mix(a)];if(q.full)must.push(kj(q.full),kn(q.full),mix(q.full));
+  for(const v of must)if(!isRight(q,v))bad.push(f+' '+q.id+' 정답인데 오답 처리: '+v);
+  if(!/（　）/.test(q.q)&&kn(q.q).replace(/[\s。、]/g,'')!==kn(a).replace(/[\s。、]/g,'')&&isRight(q,kn(q.q)))bad.push(f+' '+q.id+' 안 바꾼 문장이 정답 처리: '+kn(q.q));
+ }}
+console.log('검사한 문제',n,'실패',bad.length);bad.slice(0,30).forEach(x=>console.log(' - '+x));process.exit(bad.length?1:0);
