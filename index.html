@@ -111,7 +111,7 @@ ruby rt{font-size:.5em;color:var(--soft);font-weight:400}
 </div>
 <script>
 {
-const KN=['가나','한자','문법'],JL=['회화','단어'],KSUB=['히라가나','가타카나','섞어서'],LV=['히라가나','가타카나','가나 섞어서','한자 N5','한자 N4','단어','N5','N4','회화'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.07f';
+const KN=['가나','한자','문법'],JL=['회화','단어'],KSUB=['히라가나','가타카나','섞어서'],LV=['히라가나','가타카나','가나 섞어서','한자 N5','한자 N4','단어','N5','N4','회화'],UPDATE='매일 오전 6시(한국 시간)',VER='2026.12.07g';
 const KANA_T='あ ア a 아|い イ i 이|う ウ u 우|え エ e 에|お オ o 오|か カ ka 카|き キ ki 키|く ク ku 쿠|け ケ ke 케|こ コ ko 코|さ サ sa 사|し シ shi 시|す ス su 스|せ セ se 세|そ ソ so 소|た タ ta 타|ち チ chi 치|つ ツ tsu 츠|て テ te 테|と ト to 토|な ナ na 나|に ニ ni 니|ぬ ヌ nu 누|ね ネ ne 네|の ノ no 노|は ハ ha 하|ひ ヒ hi 히|ふ フ fu 후|へ ヘ he 헤|ほ ホ ho 호|ま マ ma 마|み ミ mi 미|む ム mu 무|め メ me 메|も モ mo 모|や ヤ ya 야|ゆ ユ yu 유|よ ヨ yo 요|ら ラ ra 라|り リ ri 리|る ル ru 루|れ レ re 레|ろ ロ ro 로|わ ワ wa 와|を ヲ wo 오|ん ン n 응|が ガ ga 가|ぎ ギ gi 기|ぐ グ gu 구|げ ゲ ge 게|ご ゴ go 고|ざ ザ za 자|じ ジ ji 지|ず ズ zu 즈|ぜ ゼ ze 제|ぞ ゾ zo 조|だ ダ da 다|で デ de 데|ど ド do 도|ば バ ba 바|び ビ bi 비|ぶ ブ bu 부|べ ベ be 베|ぼ ボ bo 보|ぱ パ pa 파|ぴ ピ pi 피|ぷ プ pu 푸|ぺ ペ pe 페|ぽ ポ po 포|きゃ キャ kya 캬|きゅ キュ kyu 큐|きょ キョ kyo 쿄|しゃ シャ sha 샤|しゅ シュ shu 슈|しょ ショ sho 쇼|ちゃ チャ cha 차|ちゅ チュ chu 추|ちょ チョ cho 초|にゃ ニャ nya 냐|にゅ ニュ nyu 뉴|にょ ニョ nyo 뇨|ひゃ ヒャ hya 햐|ひゅ ヒュ hyu 휴|ひょ ヒョ hyo 효|みゃ ミャ mya 먀|みゅ ミュ myu 뮤|みょ ミョ myo 묘|りゃ リャ rya 랴|りゅ リュ ryu 류|りょ リョ ryo 료|ぎゃ ギャ gya 갸|ぎゅ ギュ gyu 규|ぎょ ギョ gyo 교|じゃ ジャ ja 자|じゅ ジュ ju 주|じょ ジョ jo 조|びゃ ビャ bya 뱌|びゅ ビュ byu 뷰|びょ ビョ byo 뵤|ぴゃ ピャ pya 퍄|ぴゅ ピュ pyu 퓨|ぴょ ピョ pyo 표';
 const CONF={h:['ぬめあお','ねれわ','さちき','はほけ','るろ','いりこ','うつら','しつく','まもほ','なたに','そてろ','ゆよぬ','ばぱは','びぴひ','ぶぷふ','べぺへ','ぼぽほ','きゃきゅきょ'],
 k:['シツノ','ソンリ','クケタワ','フワウヲ','ナメチテ','コユロエ','マアム','セサヤ','スヌヲ','オホ','ドトホ','バパハ','ビピヒ','ブプフ','ベペヘ','ボポホ','ギキ','ジシツ','ズスヌ']};
@@ -240,13 +240,18 @@ const toHira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s。、.,!！?？「」・〜~]/g,'');
 function accepted(q){if(q.acc)return q.acc;const a=q.options[q.answer],out=[a.replace(RE,'$1'),a.replace(RE,'$2')];[q.full].concat(q.alt||[]).forEach(f=>{if(f&&!q.wr){out.push(f.replace(RE,'$1'),f.replace(RE,'$2'))}});return out}
 function canSA(q){if(q.nosa)return false;if(q.acc)return true;const a=q.options[q.answer].replace(RE,'$1');return !/[\uac00-\ud7a3]/.test(a)&&norm(a).length<=12&&!/[：:]/.test(q.q.replace(/（　）/,''))}
+function units(t){const u=[];String(t||'').replace(/（　）/g,'\u0001').replace(/\{([^|{}]+)\|([^{}]+)\}|([\s\S])/g,(m,k,r,c)=>{if(k){u.push([norm(k),toHira(norm(r))])}else{const n=c==='\u0001'?c:toHira(norm(c));if(n)u.push([n])}return ''});return u}
 function isRight(q,v){const n=norm(v);if(!n)return false;if(accepted(q).some(a=>{const m=norm(a);return n===m||(!q.strict&&toHira(n)===toHira(m))}))return true;
- if(q.acc||q.wr||!q.full)return false;const a=q.options[q.answer],H=x=>toHira(norm(x));
- if(!/（　）/.test(q.q)&&[1,2].some(g=>{const A=H(a.replace(RE,'$'+g)),B=H(q.q.replace(RE,'$'+g)),N=H(v);if(!A||!A.includes(N))return false;
-  let i=0;while(i<A.length&&i<B.length&&A[i]===B[i])i++;let j=0;while(j<A.length-i&&j<B.length-i&&A[A.length-1-j]===B[B.length-1-j])j++;
-  let L=i,R=A.length-j;const P='はがをにでへのともや';while(L>0&&!P.includes(A[L-1]))L--;while(R<A.length&&!P.includes(A[R]))R++;
-  const seg=A.slice(L,R);return seg.length>0&&N.includes(seg)}))return true;
- return [q.full].concat(q.alt||[]).some(f=>[[f.replace(RE,'$1'),a.replace(RE,'$1')],[f.replace(RE,'$2'),a.replace(RE,'$2')]].some(([F,A])=>{const nf=norm(F),na=norm(A);return nf.includes(n)&&n.includes(na)||H(F).includes(H(n))&&H(n).includes(H(A))}))}
+ if(q.acc||q.wr||!q.full)return false;const N=toHira(n),a=q.options[q.answer];
+ const blank=/（　）/.test(q.q);
+ return [q.full].concat(q.alt||[]).some(f=>{const A=units(f),B=blank?units(q.q.replace(/（　）/,'（　）')):units(q.q),rd=x=>x[x.length-1];
+  if(!A.length)return false;let i=0;while(i<A.length&&i<B.length&&rd(A[i])===rd(B[i]))i++;let j=0;while(j<A.length-i&&j<B.length-i&&rd(A[A.length-1-j])===rd(B[B.length-1-j]))j++;
+  let L=i,R=A.length-j;if(L>=R&&!blank){/* 삭제만 있음: 앞 단어를 필수로 */}
+  const P='はがをにでへのともやて';if(!blank){while(L>0&&!(A[L-1].length===1&&P.includes(A[L-1][0])))L--;while(R<A.length&&!(A[R].length===1&&P.includes(A[R][0])))R++}
+  if(L>=R)return false;
+  for(let s0=0;s0<=L;s0++){const st=[[s0,0]];while(st.length){const [k,p]=st.pop();if(p===N.length){if(k>=R)return true;continue}if(k>=A.length)continue;
+   for(const alt of A[k]){const h=toHira(alt);if(N.startsWith(h,p))st.push([k+1,p+h.length])}}}
+  return false})}
 function assignTypes(){const el=Q.map((q,i)=>canSA(q)?i:-1).filter(i=>i>=0);
  Q.forEach(q=>q.t='mc');
  if(S.qt==='sa')el.forEach(i=>Q[i].t='sa');
