@@ -14,4 +14,9 @@ for(const f of ['N5','N4','KAIWA']){const p=path.join(R,'data',f+'.json');if(!fs
   for(const v of must)if(!isRight(q,v))bad.push(f+' '+q.id+' 정답인데 오답 처리: '+v);
   if(!/（　）/.test(q.q)&&kn(q.q).replace(/[\s。、]/g,'')!==kn(a).replace(/[\s。、]/g,'')&&isRight(q,kn(q.q)))bad.push(f+' '+q.id+' 안 바꾼 문장이 정답 처리: '+kn(q.q));
  }}
+// 바꾸기 문제: 앞 단어를 빼고 바뀐 부분부터 써도 정답, 어미만 쓰면 오답
+{const all=[];for(const f of ['N5','N4','KAIWA']){const p=path.join(R,'data',f+'.json');if(fs.existsSync(p))all.push(...JSON.parse(fs.readFileSync(p,'utf8')).questions)}
+ const q=all.find(x=>x.id==='n5-20261207-c30');
+ if(q){for(const v of ['すごくねむいです','ねむいです','眠いです'])if(!isRight(q,v))bad.push(q.id+' 바뀐 부분부터 썼는데 오답 처리: '+v);
+  for(const v of ['です','いです'])if(isRight(q,v))bad.push(q.id+' 어미만 썼는데 정답 처리: '+v)}}
 console.log('검사한 문제',n,'실패',bad.length);bad.slice(0,30).forEach(x=>console.log(' - '+x));process.exit(bad.length?1:0);

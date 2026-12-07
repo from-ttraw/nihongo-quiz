@@ -247,7 +247,7 @@ function isRight(q,v){const n=norm(v);if(!n)return false;if(accepted(q).some(a=>
  return [q.full].concat(q.alt||[]).some(f=>{const A=units(f),B=blank?units(q.q.replace(/（　）/,'（　）')):units(q.q),rd=x=>x[x.length-1];
   if(!A.length)return false;let i=0;while(i<A.length&&i<B.length&&rd(A[i])===rd(B[i]))i++;let j=0;while(j<A.length-i&&j<B.length-i&&rd(A[A.length-1-j])===rd(B[B.length-1-j]))j++;
   let L=i,R=A.length-j;if(L>=R&&!blank){/* 삭제만 있음: 앞 단어를 필수로 */}
-  const P='はがをにでへのともやて';if(!blank){while(L>0&&!(A[L-1].length===1&&P.includes(A[L-1][0])))L--;while(R<A.length&&!(A[R].length===1&&P.includes(A[R][0])))R++}
+  const P='はがをにでへのともやて';if(!blank){while(L>0&&!(A[L-1].length===1&&P.includes(A[L-1][0]))){L--;if(A[L].length===2){while(L>0&&A[L-1].length===2)L--;break}}while(R<A.length&&!(A[R].length===1&&P.includes(A[R][0])))R++}
   if(L>=R)return false;
   for(let s0=0;s0<=L;s0++){const st=[[s0,0]];while(st.length){const [k,p]=st.pop();if(p===N.length){if(k>=R)return true;continue}if(k>=A.length)continue;
    for(const alt of A[k]){const h=toHira(alt);if(N.startsWith(h,p))st.push([k+1,p+h.length])}}}
