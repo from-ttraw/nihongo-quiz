@@ -138,10 +138,12 @@ function wordBank(T){
  const mk=t=>KJ.test(t.w)?'{'+t.w+'|'+t.r+'}':t.w;
  const pick=(t,f)=>{const o=[],seen=new Set([f(t)]);const same=rnd(T.filter(u=>u!==t&&u.cat===t.cat)),rest=rnd(T.filter(u=>u!==t&&u.cat!==t.cat));
   for(const u of same.concat(rest)){if(o.length>=3)break;const v=f(u);if(!seen.has(v)){seen.add(v);o.push(u)}}return o};
- const qs=[];
+ // 단어 주관식: 명사·な형용사는 だ/です, い형용사는 です를 붙여도 정답. 동사·인사말·부사는 그대로.
+ const cop=t=>(/동사|인사/.test(t.cat)&&t.w!=='大丈夫')||/(て|ね|ます|ませ)$/.test(t.w)||/^(なるほど|もちろん|めっちゃ|また|よかったら|一緒に|まっすぐ|おめでとう|お先に|お大事に|どういたしまして|ありがとう|マジ|ほんと|いくら)$/.test(t.w)?[]:/い$/.test(t.w)&&!/^(きれい|きらい|嫌い)$/.test(t.r)?['です']:['だ','です'];
+const qs=[];
  T.forEach(t=>{const W=mk(t),ex=t.w+(KJ.test(t.w)?'('+t.r+')':'')+' = '+t.m;
   qs.push({id:'tg-m-'+t.w,pt:t.cat,big:1,q:W,sub:'뜻은?',options:[t.m].concat(pick(t,u=>u.m).map(u=>u.m)),answer:0,hint:t.cat,full:W,ko:ex,note:''});
-  qs.push({id:'tg-j-'+t.w,pt:t.cat,mid:1,ob:1,q:t.m,sub:'일본어로?',options:[W].concat(pick(t,mk).map(mk)),answer:0,acc:[t.w,t.r],cop:/동사/.test(t.cat)?[]:/형용사/.test(t.cat)&&/い$/.test(t.r)&&!/^(きれい|きらい)$/.test(t.r)?['です']:['だ','です'],ph:'일본어로 입력 (히라가나도 OK)',hint:t.cat,full:W,ko:ex,note:''});
+  qs.push({id:'tg-j-'+t.w,pt:t.cat,mid:1,ob:1,q:t.m,sub:'일본어로?',options:[W].concat(pick(t,mk).map(mk)),answer:0,acc:[t.w,t.r],cop:cop(t),ph:'일본어로 입력 (히라가나도 OK)',hint:t.cat,full:W,ko:ex,note:''});
   if(KJ.test(t.w))qs.push({id:'tg-r-'+t.w,pt:t.cat,big:1,q:t.w,sub:'읽는 법은?',options:[t.r].concat(pick(t,u=>u.r).map(u=>u.r)),answer:0,acc:[t.r],ph:'히라가나로 입력',hint:'뜻: '+t.m,full:W,ko:ex,note:''});
  });
  return {level:'단어',updated:'',words:1,questions:qs};
