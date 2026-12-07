@@ -241,8 +241,18 @@ const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s。、.,
 function accepted(q){if(q.acc)return q.acc;const a=q.options[q.answer],out=[a.replace(RE,'$1'),a.replace(RE,'$2')];[q.full].concat(q.alt||[]).forEach(f=>{if(f&&!q.wr){out.push(f.replace(RE,'$1'),f.replace(RE,'$2'))}});return out}
 function canSA(q){if(q.nosa)return false;if(q.acc)return true;const a=q.options[q.answer].replace(RE,'$1');return !/[\uac00-\ud7a3]/.test(a)&&norm(a).length<=12&&!/[：:]/.test(q.q.replace(/（　）/,''))}
 function units(t){const u=[];String(t||'').replace(/（　）/g,'\u0001').replace(/\{([^|{}]+)\|([^{}]+)\}|([\s\S])/g,(m,k,r,c)=>{if(k){u.push([norm(k),toHira(norm(r))])}else{const n=c==='\u0001'?c:toHira(norm(c));if(n)u.push([n])}return ''});return u}
-function isRight(q,v){const n=norm(v);if(!n)return false;if(accepted(q).some(a=>{const m=norm(a);return n===m||(!q.strict&&toHira(n)===toHira(m))}))return true;
- if(q.acc||q.wr||!q.full)return false;const N=toHira(n),a=q.options[q.answer];
+const INTJ=new Set(['うん','ううん','はい','いいえ','いえ','いえいえ','え','えー','えっ','あ','あっ','あの','じゃあ','じゃ','すみません','ねえ','よかったら','ほんと','わあ','いま','こんど','これ','それ','ちょっと','ほら']);
+function looseVars(f){const out=new Set(),segs=String(f).replace(/[。！？!?\s]+$/,'').split(/[、,，]/);
+ for(let s=0;s<segs.length;s++){if(s>0&&!INTJ.has(toHira(norm(segs[s-1].replace(RE,'$2')))))break;const b=segs.slice(s).join('、'),c=b.replace(/(よね|よ|ね)$/,'');out.add(b);if(c&&c!==b)out.add(c)}
+ return [...out]}
+function cover(A,N){const st=[[0,0]];while(st.length){const [k,p]=st.pop();if(p===N.length){if(k===A.length)return true;continue}if(k>=A.length)continue;for(const x of A[k]){const h=toHira(x);if(h&&N.startsWith(h,p))st.push([k+1,p+h.length])}}return false}
+function isRight(q,v){const n=norm(v);if(!n)return false;const H=toHira(n);
+ if(!q.acc&&q.options.some((o,i)=>i!==q.answer&&o&&[o.replace(RE,'$1'),o.replace(RE,'$2')].some(w=>toHira(norm(w))===H)))return false;
+ if(accepted(q).some(a=>{const m=norm(a);return n===m||(!q.strict&&toHira(n)===toHira(m))}))return true;
+ if((q.acc&&!q.wr)||!q.full||q.strict)return false;
+ if(!/（　）/.test(q.q)){const Q0=toHira(norm(q.q.replace(RE,'$2')));if(Q0===H&&Q0!==toHira(norm(q.full.replace(RE,'$2'))))return false}
+ if([q.full].concat(q.alt||[]).some(f=>f&&looseVars(f).some(x=>cover(units(x),H))))return true;
+ if(q.wr)return false;const N=toHira(n),a=q.options[q.answer];
  const blank=/（　）/.test(q.q);
  return [q.full].concat(q.alt||[]).some(f=>{const A=units(f),B=blank?units(q.q.replace(/（　）/,'（　）')):units(q.q),rd=x=>x[x.length-1];
   if(!A.length)return false;let i=0;while(i<A.length&&i<B.length&&rd(A[i])===rd(B[i]))i++;let j=0;while(j<A.length-i&&j<B.length-i&&rd(A[A.length-1-j])===rd(B[B.length-1-j]))j++;

@@ -19,4 +19,17 @@ for(const f of ['N5','N4','KAIWA']){const p=path.join(R,'data',f+'.json');if(!fs
  const q=all.find(x=>x.id==='n5-20261207-c30');
  if(q){for(const v of ['すごくねむいです','ねむいです','眠いです'])if(!isRight(q,v))bad.push(q.id+' 바뀐 부분부터 썼는데 오답 처리: '+v);
   for(const v of ['です','いです'])if(isRight(q,v))bad.push(q.id+' 어미만 썼는데 정답 처리: '+v)}}
+// 오답 보기는 오답, 회화 작문(일본어로 써 보세요)은 한자·히라가나·섞어 쓰기, 끝의 よ/ね 생략, 앞의 감탄사(うん、すみません、…) 생략도 정답
+{const INT=/^(うん|はい|いえいえ|えー|あ|じゃあ|すみません|よかったら|いま|こんど|これ|それ)、/;
+ for(const f of ['N5','N4','KAIWA']){const p=path.join(R,'data',f+'.json');if(!fs.existsSync(p))continue;
+ for(const q of JSON.parse(fs.readFileSync(p,'utf8')).questions){
+  q.options.forEach((o,i)=>{if(i!==q.answer&&JP.test(o)&&isRight(q,kn(o)))bad.push(f+' '+q.id+' 오답 보기가 정답 처리: '+kn(o))});
+  if(f!=='KAIWA'||!q.full||!q.ko||kj(q.full).length>18||/[：:]/.test(q.full))continue;
+  const w=Object.assign({},q,{options:[q.full,'','',''],answer:0,acc:[kj(q.full),kn(q.full)].concat(q.alt||[]),wr:1});
+  const F=q.full.replace(/[。！？]+$/,''),vs=[kj(q.full),kn(q.full),mix(q.full)];
+  if(/(よね|よ|ね)$/.test(F))vs.push(kn(F.replace(/(よね|よ|ね)$/,'')));
+  if(INT.test(kn(F)))vs.push(kn(F).replace(INT,''));
+  for(const v of vs)if(!isRight(w,v))bad.push(f+' '+q.id+' 작문 정답인데 오답 처리: '+v);
+  if(isRight(w,'これ'))bad.push(f+' '+q.id+' 작문에 엉뚱한 답이 정답 처리');
+ }}}
 console.log('검사한 문제',n,'실패',bad.length);bad.slice(0,30).forEach(x=>console.log(' - '+x));process.exit(bad.length?1:0);
