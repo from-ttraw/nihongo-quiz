@@ -32,4 +32,8 @@ for(const f of ['N5','N4','KAIWA']){const p=path.join(R,'data',f+'.json');if(!fs
   for(const v of vs)if(!isRight(w,v))bad.push(f+' '+q.id+' 작문 정답인데 오답 처리: '+v);
   if(isRight(w,'これ'))bad.push(f+' '+q.id+' 작문에 엉뚱한 답이 정답 처리');
  }}}
+// 단어 문제: 형용사·명사 뒤에 だ/です를 붙여도 정답
+{const w={options:['{大変|たいへん}','x','y','z'],answer:0,acc:['大変','たいへん'],cop:['だ','です'],q:'힘듦/큰일',full:'{大変|たいへん}'};
+ for(const v of ['たいへんだ','大変です','たいへん'])if(!isRight(w,v))bad.push('단어 문제 '+v+' 오답 처리');
+ if(isRight(w,'だ'))bad.push('단어 문제 だ만 써도 정답 처리')}
 console.log('검사한 문제',n,'실패',bad.length);bad.slice(0,30).forEach(x=>console.log(' - '+x));process.exit(bad.length?1:0);

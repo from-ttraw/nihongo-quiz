@@ -141,7 +141,7 @@ function wordBank(T){
  const qs=[];
  T.forEach(t=>{const W=mk(t),ex=t.w+(KJ.test(t.w)?'('+t.r+')':'')+' = '+t.m;
   qs.push({id:'tg-m-'+t.w,pt:t.cat,big:1,q:W,sub:'뜻은?',options:[t.m].concat(pick(t,u=>u.m).map(u=>u.m)),answer:0,hint:t.cat,full:W,ko:ex,note:''});
-  qs.push({id:'tg-j-'+t.w,pt:t.cat,mid:1,ob:1,q:t.m,sub:'일본어로?',options:[W].concat(pick(t,mk).map(mk)),answer:0,acc:[t.w,t.r],ph:'일본어로 입력 (히라가나도 OK)',hint:t.cat,full:W,ko:ex,note:''});
+  qs.push({id:'tg-j-'+t.w,pt:t.cat,mid:1,ob:1,q:t.m,sub:'일본어로?',options:[W].concat(pick(t,mk).map(mk)),answer:0,acc:[t.w,t.r],cop:/동사/.test(t.cat)?[]:/형용사/.test(t.cat)&&/い$/.test(t.r)&&!/^(きれい|きらい)$/.test(t.r)?['です']:['だ','です'],ph:'일본어로 입력 (히라가나도 OK)',hint:t.cat,full:W,ko:ex,note:''});
   if(KJ.test(t.w))qs.push({id:'tg-r-'+t.w,pt:t.cat,big:1,q:t.w,sub:'읽는 법은?',options:[t.r].concat(pick(t,u=>u.r).map(u=>u.r)),answer:0,acc:[t.r],ph:'히라가나로 입력',hint:'뜻: '+t.m,full:W,ko:ex,note:''});
  });
  return {level:'단어',updated:'',words:1,questions:qs};
@@ -249,6 +249,7 @@ function cover(A,N){const st=[[0,0]];while(st.length){const [k,p]=st.pop();if(p=
 function isRight(q,v){const n=norm(v);if(!n)return false;const H=toHira(n);
  if(!q.acc&&q.options.some((o,i)=>i!==q.answer&&o&&[o.replace(RE,'$1'),o.replace(RE,'$2')].some(w=>toHira(norm(w))===H)))return false;
  if(accepted(q).some(a=>{const m=norm(a);return n===m||(!q.strict&&toHira(n)===toHira(m))}))return true;
+ if(q.cop)for(const c of q.cop){if(n.endsWith(c)){const b=toHira(n.slice(0,-c.length));if(b&&accepted(q).some(a=>toHira(norm(a))===b))return true}}
  if((q.acc&&!q.wr)||!q.full||q.strict)return false;
  if(!/（　）/.test(q.q)){const Q0=toHira(norm(q.q.replace(RE,'$2')));if(Q0===H&&Q0!==toHira(norm(q.full.replace(RE,'$2'))))return false}
  if([q.full].concat(q.alt||[]).some(f=>f&&looseVars(f).some(x=>cover(units(x),H))))return true;
